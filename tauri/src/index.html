@@ -413,6 +413,10 @@
             <button id="exportGifButton">
               as .gif
             </button>
+
+            <button id="exportPdfButton">
+              as .pdf
+            </button>
           </div>
         </div>
 
@@ -584,6 +588,9 @@
 
     const exportGifButton =
       document.getElementById("exportGifButton");
+
+    const exportPdfButton =
+      document.getElementById("exportPdfButton");
 
     const copyButton =
       document.getElementById("copyButton");
@@ -2517,6 +2524,98 @@ function loadCharoite(text) {
       );
     }
 
+
+    function exportDocumentAsPdf() {
+
+      const printWindow = window.open("", "_blank");
+
+      if (!printWindow) {
+        alert("Please allow pop-ups to export as PDF.");
+        return;
+      }
+
+      const name =
+        documentName.value.trim() || "untitled";
+
+      const baseName =
+        name.replace(
+          /\.(txt|charoite|jpg|jpeg|png|gif|pdf)$/i,
+          ""
+        );
+
+      const pageClone = page.cloneNode(true);
+
+      const pageStyle =
+        window.getComputedStyle(page);
+
+      const printStyle =
+        printWindow.document.createElement("style");
+
+      printStyle.textContent = `
+        @page {
+          size: A4;
+          margin: 18mm;
+        }
+
+        body {
+          margin: 0;
+          background: white;
+          color: black;
+        }
+
+        .page {
+          width: auto;
+          min-height: 0;
+          padding: 0;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          outline: none;
+          background: white;
+          color: black;
+          overflow-wrap: break-word;
+          white-space: pre-wrap;
+          font-family: ${pageStyle.fontFamily};
+          font-size: ${pageStyle.fontSize};
+          line-height: ${pageStyle.lineHeight};
+        }
+
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      `;
+
+      printWindow.document.head.appendChild(printStyle);
+
+      const customFontStyle =
+        document.getElementById("custom-font-style");
+
+      if (customFontStyle) {
+        printWindow.document.head.appendChild(
+          customFontStyle.cloneNode(true)
+        );
+      }
+
+      pageClone.removeAttribute("contenteditable");
+      pageClone.style.direction = pageStyle.direction;
+
+      printWindow.document.body.appendChild(pageClone);
+      printWindow.document.title = baseName;
+
+      Promise.all([
+        printWindow.document.fonts.ready,
+        ...Array.from(pageClone.querySelectorAll("img"))
+          .map(function(img) {
+            return img.decode().catch(function() {});
+          })
+      ]).then(function() {
+        printWindow.focus();
+        printWindow.print();
+      });
+    }
+
+
     function handleImageExport(format) {
       exportDocumentAsImage(format)
         .then(function(saved) {
@@ -2562,6 +2661,14 @@ function loadCharoite(text) {
         handleImageExport("gif");
       }
     );;
+
+    exportPdfButton.addEventListener(
+      "click",
+      function() {
+        closeMenus();
+        exportDocumentAsPdf();
+      }
+    );
 
     copyButton.addEventListener(
       "click",

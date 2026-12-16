@@ -14,6 +14,7 @@
       --purple: #9d7ac7;
       --purple-light: #c8a9ed;
       --text: #eee5f8;
+      --muted: #a998be;
 
       --page: #211a29;
       --page-text: #eee5f8;
@@ -48,15 +49,19 @@
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      display: flex;
+      flex-direction: column;
     }
 
-    .editor-content, textarea, [contenteditable="true"] {
+    .editor-content,
+    textarea,
+    [contenteditable="true"],
+    input {
       user-select: text;
       -webkit-user-select: text;
-    }
-
-    .titlebar {
-      data-tauri-drag-region: true;
     }
 
     ::-webkit-scrollbar {
@@ -77,32 +82,18 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--ui-font);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
+    /* Top Bar */
     .topbar {
       height: 48px;
       min-height: 48px;
-
       background: var(--bar);
-
       border-bottom: 1px solid #3c2b4c;
-
       display: flex;
       align-items: center;
-
       padding: 0 12px;
       gap: 4px;
-
       box-shadow: 0 3px 12px var(--shadow);
-
-      z-index: 10;
+      z-index: 20;
     }
 
     .menu {
@@ -112,16 +103,11 @@
     .menu-button {
       border: 0;
       background: transparent;
-
       color: var(--text);
-
       padding: 8px 12px;
-
       border-radius: 7px;
-
       font-family: var(--ui-font);
       font-size: 14px;
-
       cursor: pointer;
     }
 
@@ -133,24 +119,15 @@
 
     .dropdown {
       position: absolute;
-
       top: 40px;
       left: 0;
-
       min-width: 190px;
-
       background: #21172c;
-
       border: 1px solid #49345d;
       border-radius: 9px;
-
       padding: 6px;
-
-      box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.4);
-
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       display: none;
-
       z-index: 50;
     }
 
@@ -196,27 +173,30 @@
     .dropdown button,
     .font-size-control {
       width: 100%;
-
       border: 0;
       background: transparent;
-
       color: var(--text);
-
       padding: 9px 10px;
-
       border-radius: 6px;
-
       font-family: var(--ui-font);
       font-size: 14px;
-
       text-align: left;
-
       cursor: pointer;
     }
 
     .dropdown button:hover {
       background: var(--bar-light);
       color: var(--purple-light);
+    }
+
+    .dropdown button.active-item {
+      background: var(--bar-light);
+      color: var(--purple-light);
+    }
+
+    .dropdown button.active-item:hover {
+      background: #3a2a4c;
+      color: #dfd0f5;
     }
 
     .separator {
@@ -234,20 +214,13 @@
 
     .font-size-control input {
       width: 65px;
-
       margin-left: auto;
-
       background: #17121f;
-
       border: 1px solid #4a365b;
       border-radius: 5px;
-
       color: var(--text);
-
       padding: 4px 6px;
-
       outline: none;
-
       font-family: var(--ui-font);
     }
 
@@ -257,39 +230,111 @@
 
     .document-name {
       margin-left: auto;
-
       width: 220px;
-
       background: #1b1424;
-
       border: 1px solid #443152;
-
       color: var(--text);
-
       border-radius: 7px;
-
       padding: 7px 10px;
-
       outline: none;
-
       font-family: var(--ui-font);
       font-size: 14px;
     }
 
     .document-name:focus {
       border-color: var(--purple);
-
-      box-shadow:
-        0 0 0 2px rgba(157, 122, 199, 0.12);
+      box-shadow: 0 0 0 2px rgba(157, 122, 199, 0.12);
     }
 
+    /* Quick Symbol Palette Strip */
+    .symbol-bar {
+      background: #1d1527;
+      border-bottom: 1px solid #3c2b4c;
+      padding: 6px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+    }
+
+    .symbol-bar.show {
+      display: flex;
+    }
+
+    .symbol-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .symbol-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .symbol-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .symbol-tab:hover {
+      color: var(--text);
+      background: #281d36;
+    }
+
+    .symbol-tab.active {
+      background: var(--bar-light);
+      color: var(--purple-light);
+    }
+
+    .symbol-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .sym-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #3c2c4b;
+      background: #241a31;
+      color: var(--text);
+      border-radius: 6px;
+      font-family: var(--ui-font);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sym-btn:hover {
+      background: var(--bar-light);
+      border-color: var(--purple);
+      color: var(--purple-light);
+    }
+
+    .sym-btn:active {
+      background: #3b2b4d;
+    }
+
+    /* Workspace & Full-Screen Page */
     .workspace {
       flex: 1;
-
       overflow: auto;
-
       padding: 28px;
-
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -297,37 +342,25 @@
 
     .page {
       width: 100%;
-
       min-height: calc(100vh - 104px);
-
       background: var(--page);
       color: var(--page-text);
-
       padding: 38px 40px;
-
       border: 1px solid var(--page-border);
-
       border-radius: 2px;
-
       box-shadow:
         0 10px 35px rgba(0, 0, 0, 0.35),
         0 0 0 1px rgba(255, 255, 255, 0.025);
-
       outline: none;
-
       font-family: var(--ui-font);
       font-size: 16px;
       line-height: 1.65;
-
       overflow-wrap: break-word;
       white-space: pre-wrap;
-
-      spellcheck: false;
     }
 
     .page:focus {
       border-color: #59416d;
-
       box-shadow:
         0 10px 35px rgba(0, 0, 0, 0.35),
         0 0 0 1px rgba(157, 122, 199, 0.25);
@@ -359,38 +392,18 @@
 <body>
 
   <div class="topbar">
-
-
+    <!-- File Menu -->
     <div class="menu">
-      <button
-        class="menu-button"
-        id="fileButton"
-      >
-        file
-      </button>
+      <button class="menu-button" id="fileButton">file</button>
 
-      <div
-        class="dropdown"
-        id="fileMenu"
-      >
-
-        <button id="newButton">
-          new
-        </button>
-
-        <button id="loadButton">
-          load
-        </button>
-
-        <button id="saveButton">
-          save
-        </button>
+      <div class="dropdown" id="fileMenu">
+        <button id="newButton">new</button>
+        <button id="loadButton">load</button>
+        <button id="saveButton">save</button>
 
         <div class="separator"></div>
 
-        <button id="importButton">
-          import
-        </button>
+        <button id="importButton">import</button>
 
         <div class="submenu">
           <button id="exportButton">
@@ -398,113 +411,57 @@
           </button>
 
           <div class="submenu-menu" id="exportMenu">
-            <button id="exportTxtButton">
-              as .txt
-            </button>
-
-            <button id="exportJpgButton">
-              as .jpg
-            </button>
-
-            <button id="exportPngButton">
-              as .png
-            </button>
-
-            <button id="exportGifButton">
-              as .gif
-            </button>
+            <button id="exportTxtButton">as .txt</button>
+            <button id="exportJpgButton">as .jpg</button>
+            <button id="exportPngButton">as .png</button>
+            <button id="exportGifButton">as .gif</button>
+            <button id="exportPdfButton">as .pdf</button>
           </div>
         </div>
 
         <div class="separator"></div>
 
-        <button id="copyButton">
-          copy
-        </button>
-
-        <button id="pasteButton">
-          paste
-        </button>
-
+        <button id="copyButton">copy</button>
+        <button id="pasteButton">paste</button>
       </div>
     </div>
 
-
-
+    <!-- Edit Menu -->
     <div class="menu">
-      <button
-        class="menu-button"
-        id="editButton"
-      >
-        edit
-      </button>
+      <button class="menu-button" id="editButton">edit</button>
 
-      <div
-        class="dropdown"
-        id="editMenu"
-      >
-
-        <button id="fontButton">
-          load font
-        </button>
+      <div class="dropdown" id="editMenu">
+        <button id="fontButton">load font</button>
 
         <label class="font-size-control">
           font size
-
-          <input
-            id="fontSizeInput"
-            type="number"
-            min="6"
-            max="200"
-            value="16"
-            spellcheck="false"
-            autocomplete="off"
-          >
+          <input id="fontSizeInput" type="number" min="6" max="200" value="16" spellcheck="false" autocomplete="off">
         </label>
 
         <div class="separator"></div>
 
-        <button id="boldButton">
-          bold
-        </button>
-
-        <button id="italicButton">
-          italic
-        </button>
-
-        <button id="underlineButton">
-          underline
-        </button>
-
+        <button id="boldButton">bold</button>
+        <button id="italicButton">italic</button>
+        <button id="underlineButton">underline</button>
       </div>
     </div>
 
+    <!-- Symbols Menu -->
+    <div class="menu">
+      <button class="menu-button" id="symbolsButton">symbols</button>
 
+      <div class="dropdown" id="symbolsMenu">
+        <button id="paletteToggleItem">palette</button>
+        <button id="autoTypeToggleItem">auto-type</button>
+      </div>
+    </div>
 
-    <input
-      id="loadInput"
-      type="file"
-      accept=".charoite,application/x-charoite"
-      hidden
-    >
+    <!-- Hidden File Inputs -->
+    <input id="loadInput" type="file" accept=".charoite,application/x-charoite" hidden>
+    <input id="importInput" type="file" accept=".txt,text/plain" hidden>
+    <input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
 
-
-    <input
-      id="importInput"
-      type="file"
-      accept=".txt,text/plain"
-      hidden
-    >
-
-    <input
-      id="fontInput"
-      type="file"
-      accept=".ttf,.otf,.woff,.woff2"
-      hidden
-    >
-
-
-
+    <!-- Document Name -->
     <input
       id="documentName"
       class="document-name"
@@ -516,13 +473,21 @@
       autocapitalize="off"
       aria-label="document name"
     >
-
   </div>
 
-
+  <!-- Collapsible Quick Unicode Symbol & Ion Palette -->
+  <div class="symbol-bar" id="symbolBar">
+    <div class="symbol-tabs" id="symbolTabs">
+      <button class="symbol-tab active" data-cat="subSup">sub / sup</button>
+      <button class="symbol-tab" data-cat="chem">chem / ions</button>
+      <button class="symbol-tab" data-cat="math">math / calc</button>
+      <button class="symbol-tab" data-cat="sets">sets / logic</button>
+      <button class="symbol-tab" data-cat="greek">greek</button>
+    </div>
+    <div class="symbol-strip" id="symbolStrip"></div>
+  </div>
 
   <main class="workspace">
-
     <div
       id="page"
       class="page"
@@ -534,314 +499,583 @@
       data-gramm="false"
       data-gramm_editor="false"
       data-enable-grammarly="false"
+      dir="ltr"
+      style="font-size: 16px;"
     ></div>
-
   </main>
 
-
   <script>
-    const STORAGE_KEY =
-      "charoite-document";
+    const DB_NAME = "charoite-db";
+    const DB_VERSION = 1;
+    const STORE_NAME = "state";
+    const DOC_STATE_KEY = "document";
+    const UI_SETTINGS_KEY = "settings";
 
-    const page =
-      document.getElementById("page");
+    const page = document.getElementById("page");
+    const fileButton = document.getElementById("fileButton");
+    const editButton = document.getElementById("editButton");
+    const symbolsButton = document.getElementById("symbolsButton");
 
-    const fileButton =
-      document.getElementById("fileButton");
+    const fileMenu = document.getElementById("fileMenu");
+    const editMenu = document.getElementById("editMenu");
+    const symbolsMenu = document.getElementById("symbolsMenu");
 
-    const editButton =
-      document.getElementById("editButton");
+    const paletteToggleItem = document.getElementById("paletteToggleItem");
+    const autoTypeToggleItem = document.getElementById("autoTypeToggleItem");
+    const symbolBar = document.getElementById("symbolBar");
+    const symbolTabs = document.getElementById("symbolTabs");
+    const symbolStrip = document.getElementById("symbolStrip");
 
-    const fileMenu =
-      document.getElementById("fileMenu");
+    const newButton = document.getElementById("newButton");
+    const loadButton = document.getElementById("loadButton");
+    const saveButton = document.getElementById("saveButton");
+    const importButton = document.getElementById("importButton");
+    const exportTxtButton = document.getElementById("exportTxtButton");
+    const exportJpgButton = document.getElementById("exportJpgButton");
+    const exportPngButton = document.getElementById("exportPngButton");
+    const exportGifButton = document.getElementById("exportGifButton");
+    const exportPdfButton = document.getElementById("exportPdfButton");
+    const copyButton = document.getElementById("copyButton");
+    const pasteButton = document.getElementById("pasteButton");
+    const fontButton = document.getElementById("fontButton");
 
-    const editMenu =
-      document.getElementById("editMenu");
+    const loadInput = document.getElementById("loadInput");
+    const importInput = document.getElementById("importInput");
+    const fontInput = document.getElementById("fontInput");
+    const fontSizeInput = document.getElementById("fontSizeInput");
 
-    const newButton =
-      document.getElementById("newButton");
-
-    const loadButton =
-      document.getElementById("loadButton");
-
-    const saveButton =
-      document.getElementById("saveButton");
-
-    const importButton =
-      document.getElementById("importButton");
-
-    const exportButton =
-      document.getElementById("exportButton");
-
-    const exportTxtButton =
-      document.getElementById("exportTxtButton");
-
-    const exportJpgButton =
-      document.getElementById("exportJpgButton");
-
-    const exportPngButton =
-      document.getElementById("exportPngButton");
-
-    const exportGifButton =
-      document.getElementById("exportGifButton");
-
-    const copyButton =
-      document.getElementById("copyButton");
-
-    const pasteButton =
-      document.getElementById("pasteButton");
-
-    const fontButton =
-      document.getElementById("fontButton");
-
-    const loadInput =
-      document.getElementById("loadInput");
-
-    const importInput =
-      document.getElementById("importInput");
-
-    const fontInput =
-      document.getElementById("fontInput");
-
-    const fontSizeInput =
-      document.getElementById("fontSizeInput");
-
-    const boldButton =
-      document.getElementById("boldButton");
-
-    const italicButton =
-      document.getElementById("italicButton");
-
-    const underlineButton =
-      document.getElementById("underlineButton");
-
-    const documentName =
-      document.getElementById("documentName");
-
+    const boldButton = document.getElementById("boldButton");
+    const italicButton = document.getElementById("italicButton");
+    const underlineButton = document.getElementById("underlineButton");
+    const documentName = document.getElementById("documentName");
 
     let customFontName = null;
     let customFontData = null;
+    let autoUnicodeEnabled = false;
+    let symbolBarVisible = false;
+    let activeSymbolCategory = "subSup";
+    let lastAutoConversion = null;
 
+    /* =========================================================================
+       INDEXEDDB PERSISTENCE HELPERS (ZERO LOCALSTORAGE)
+       ========================================================================= */
+    let dbPromise = null;
 
+    function openCharoiteDb() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB not supported"));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => {
+          dbPromise = null;
+          reject(request.error);
+        };
+      });
+      return dbPromise;
+    }
 
-    function saveState() {
+    async function dbGet(key) {
+      try {
+        const db = await openCharoiteDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return undefined;
+      }
+    }
 
+    async function dbSet(key, value) {
+      try {
+        const db = await openCharoiteDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(value, key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+      }
+    }
+
+    async function dbDelete(key) {
+      try {
+        const db = await openCharoiteDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.delete(key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+      }
+    }
+
+    /* =========================================================================
+       UNICODE SYMBOL PALETTE DATA
+       ========================================================================= */
+    const SYMBOL_CATEGORIES = {
+      subSup: [
+        "₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉", "₊", "₋", "₌", "₍", "₎", "ₙ", "ᵢ", "ₓ",
+        "⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹", "⁺", "⁻", "⁼", "⁽", "⁾", "ⁿ", "ⁱ", "ˣ"
+      ],
+      chem: [
+        "→", "←", "⇌", "⇄", "↑", "↓", "∆", "°", "℃", "℉", "·", "⊕", "⊖", "≡",
+        "H₂O", "CO₂", "O₂", "H₂", "N₂", "NH₃", "CH₄", "H₂SO₄", "HCl", "NaOH",
+        "OH⁻", "H₃O⁺", "NH₄⁺", "SO₄²⁻", "NO₃⁻", "CO₃²⁻", "PO₄³⁻", "Fe²⁺", "Fe³⁺", "Cu²⁺"
+      ],
+      math: [
+        "±", "∓", "×", "÷", "·", "√", "∛", "∜", "∞", "≈", "≠", "≤", "≥", "≡", "∝",
+        "∑", "∏", "∫", "∬", "∮", "∂", "∇", "∠", "⊥", "∥", "°", "′", "″", "∴", "∵",
+        "½", "⅓", "⅔", "¼", "¾", "⅛"
+      ],
+      greek: [
+        "Α", "Β", "Γ", "Δ", "Ε", "Ζ", "Η", "Θ", "Ι", "Κ", "Λ", "Μ",
+        "Ν", "Ξ", "Ο", "Π", "Ρ", "Σ", "Τ", "Υ", "Φ", "Χ", "Ψ", "Ω",
+        "α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ",
+        "ν", "ξ", "ο", "π", "ρ", "ς", "σ", "τ", "υ", "φ", "χ", "ψ", "ω",
+        "ϑ", "ϕ", "ϖ", "ϱ", "ϵ", "ϰ", "ϒ"
+      ],
+      sets: [
+        "∈", "∉", "∋", "∌", "⊂", "⊆", "⊄", "⊃", "⊇", "∪", "∩", "∅",
+        "∀", "∃", "∄", "¬", "∧", "∨", "⊕", "⇒", "⇔", "↦", "⊢", "⊨",
+        "ℝ", "ℤ", "ℕ", "ℚ", "ℂ", "ℙ"
+      ]
+    };
+
+    const SUBSCRIPT_MAP = {
+      "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄",
+      "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉",
+      "+": "₊", "-": "₋", "=": "₌", "(": "₍", ")": "₎",
+      "a": "ₐ", "e": "ₑ", "h": "ₕ", "i": "ᵢ", "j": "ⱼ",
+      "k": "ₖ", "l": "ₗ", "m": "ₘ", "n": "ₙ", "o": "ₒ",
+      "p": "ₚ", "r": "ᵣ", "s": "ₛ", "t": "ₜ", "u": "ᵤ",
+      "v": "ᵥ", "x": "ₓ"
+    };
+
+    const SUPERSCRIPT_MAP = {
+      "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+      "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+      "+": "⁺", "-": "⁻", "=": "⁼", "(": "⁽", ")": "⁾",
+      "a": "ᵃ", "b": "ᵇ", "c": "ᶜ", "d": "ᵈ", "e": "ᵉ",
+      "f": "ᶠ", "g": "ᵍ", "h": "ʰ", "i": "ⁱ", "j": "ʲ",
+      "k": "ᵏ", "l": "ˡ", "m": "ᵐ", "n": "ⁿ", "o": "ᵒ",
+      "p": "ᵖ", "r": "ʳ", "s": "ˢ", "t": "ᵗ", "u": "ᵘ",
+      "v": "ᵛ", "w": "ʷ", "x": "ˣ", "y": "ʸ", "z": "ᶻ",
+      "A": "ᴬ", "B": "ᴮ", "D": "ᴰ", "E": "ᴱ", "G": "ᴳ",
+      "H": "ᴴ", "I": "ᴵ", "J": "ᴶ", "K": "ᴷ", "L": "ᴸ",
+      "M": "ᴹ", "N": "ᴺ", "O": "ᴼ", "P": "ᴾ", "R": "ᴿ",
+      "T": "ᵀ", "U": "ᵁ", "V": "ⱽ", "W": "ᵂ"
+    };
+
+    const DIRECT_TRIGGERS = [
+      ["<=>", "⇌"],
+      ["<->", "⇌"],
+      ["-->", "⟶"],
+      ["<--", "⟵"],
+      ["==>", "⟹"],
+      ["<==", "⟸"],
+      ["->", "→"],
+      ["<-", "←"],
+      ["=>", "⇒"],
+      ["!=", "≠"],
+      ["<=", "≤"],
+      [">=", "≥"],
+      ["~=", "≈"],
+      ["+-", "±"],
+      ["-+", "∓"],
+      ["..", "·"],
+      ["1/2", "½"],
+      ["1/3", "⅓"],
+      ["2/3", "⅔"],
+      ["1/4", "¼"],
+      ["3/4", "¾"],
+      ["1/5", "⅕"],
+      ["1/8", "⅛"]
+    ];
+
+    function convertStringWithMap(str, map) {
+      let out = "";
+      for (const ch of str) {
+        if (!map[ch]) return null;
+        out += map[ch];
+      }
+      return out;
+    }
+
+    function insertTextAtCaret(text) {
+      page.focus();
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) {
+        page.appendChild(document.createTextNode(text));
+        return;
+      }
+      const range = selection.getRangeAt(0);
+      if (!page.contains(range.commonAncestorContainer)) {
+        page.appendChild(document.createTextNode(text));
+        return;
+      }
+      range.deleteContents();
+      const node = document.createTextNode(text);
+      range.insertNode(node);
+      range.setStartAfter(node);
+      range.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    function replaceCharsBeforeCaret(charCount, replacement) {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount || !selection.isCollapsed) return false;
+
+      const range = selection.getRangeAt(0);
+      const container = range.startContainer;
+      if (container.nodeType !== Node.TEXT_NODE) return false;
+
+      const offset = range.startOffset;
+      if (offset < charCount) return false;
+
+      const text = container.nodeValue;
+      const start = offset - charCount;
+      const rawSlice = text.slice(start, offset);
+
+      container.nodeValue = text.slice(0, start) + replacement + text.slice(offset);
+
+      const newOffset = start + replacement.length;
+      const newRange = document.createRange();
+      newRange.setStart(container, newOffset);
+      newRange.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(newRange);
+
+      lastAutoConversion = {
+        node: container,
+        startOffset: start,
+        endOffset: newOffset,
+        raw: rawSlice,
+        converted: replacement
+      };
+
+      return true;
+    }
+
+    function tryAutoConvertBeforeCaret() {
+      if (!autoUnicodeEnabled) return false;
+
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount || !selection.isCollapsed) return false;
+
+      const range = selection.getRangeAt(0);
+      const container = range.startContainer;
+      if (container.nodeType !== Node.TEXT_NODE) return false;
+
+      const offset = range.startOffset;
+      const before = container.nodeValue.slice(0, offset);
+      if (!before) return false;
+
+      // 1. Grouped superscripts: ^(2n+1) or ^{2n+1}
+      const groupSupMatch = before.match(/\^[\(\{]([^\)\}\n]+)[\)\}]$/);
+      if (groupSupMatch) {
+        const converted = convertStringWithMap(groupSupMatch[1], SUPERSCRIPT_MAP);
+        if (converted) {
+          return replaceCharsBeforeCaret(groupSupMatch[0].length, converted);
+        }
+      }
+
+      // 2. Grouped subscripts: _(12) or _{n+1}
+      const groupSubMatch = before.match(/_[\(\{]([^\)\}\n]+)[\)\}]$/);
+      if (groupSubMatch) {
+        const converted = convertStringWithMap(groupSubMatch[1], SUBSCRIPT_MAP);
+        if (converted) {
+          return replaceCharsBeforeCaret(groupSubMatch[0].length, converted);
+        }
+      }
+
+      // 3. Ion charge after chemical formula or subscript: SO4^2-, Fe^3+, OH^-, Ca^2+
+      const ionMatch = before.match(/([A-Za-z₀-₉\)\]\}])\^([0-9]*[+-]|[+-])$/);
+      if (ionMatch) {
+        const converted = convertStringWithMap(ionMatch[2], SUPERSCRIPT_MAP);
+        if (converted) {
+          return replaceCharsBeforeCaret(ionMatch[2].length + 1, converted);
+        }
+      }
+
+      // 4. Single-token superscript: x^2, 10^-5, e^x, x^n
+      const singleSupMatch = before.match(/\^([0-9a-zA-Z+-])$/);
+      if (singleSupMatch) {
+        const converted = SUPERSCRIPT_MAP[singleSupMatch[1]];
+        if (converted) {
+          return replaceCharsBeforeCaret(2, converted);
+        }
+      }
+
+      // 5. Single-token subscript: x_1, a_n, v_0
+      const singleSubMatch = before.match(/_([0-9a-ehijklmnoprstuvx+-])$/);
+      if (singleSubMatch) {
+        const converted = SUBSCRIPT_MAP[singleSubMatch[1]];
+        if (converted) {
+          return replaceCharsBeforeCaret(2, converted);
+        }
+      }
+
+      // 6. Direct symbol & fraction ligatures (->, <=>, !=, 1/2, etc.)
+      for (const [trigger, symbol] of DIRECT_TRIGGERS) {
+        if (before.endsWith(trigger)) {
+          if (trigger === "1/2" || trigger === "1/3" || trigger === "2/3" ||
+              trigger === "1/4" || trigger === "3/4" || trigger === "1/5" || trigger === "1/8") {
+            const charBeforeFraction = before[before.length - trigger.length - 1];
+            if (charBeforeFraction && /[0-9A-Za-z₀-₉⁰-⁹]/.test(charBeforeFraction)) {
+              continue;
+            }
+          }
+          return replaceCharsBeforeCaret(trigger.length, symbol);
+        }
+      }
+
+      // 7. Chemical formula auto-subscripts (H2O -> H₂O, Ca(OH)2 -> Ca(OH)₂, C3H8 -> C₃H₈)
+      const chemDigitMatch = before.match(/([A-Za-z\)\]\}])([0-9])$/);
+      if (chemDigitMatch) {
+        const prevChar = chemDigitMatch[1];
+        const digit = chemDigitMatch[2];
+        const prefixBeforePrev = before.slice(0, before.length - 2);
+        const insideSupContext = /[\^⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]$/.test(prefixBeforePrev);
+        const isMathExponentVar =
+          /^[xyztnkij]$/i.test(prevChar) &&
+          (prefixBeforePrev.length === 0 || /[\s+\-*/=(≤≥≠≈→⇌]/.test(prefixBeforePrev.slice(-1)));
+
+        if (!insideSupContext && !isMathExponentVar) {
+          const subDigit = SUBSCRIPT_MAP[digit];
+          if (subDigit) {
+            return replaceCharsBeforeCaret(1, subDigit);
+          }
+        }
+      }
+
+      // 8. Continuation of chemical subscript digits (e.g. C12 -> C₁2 -> C₁₂)
+      const chemContMatch = before.match(/([₀-₉])([0-9])$/);
+      if (chemContMatch) {
+        const subDigit = SUBSCRIPT_MAP[chemContMatch[2]];
+        if (subDigit) {
+          return replaceCharsBeforeCaret(1, subDigit);
+        }
+      }
+
+      // 9. Continuation of superscript charges/digits (e.g. SO₄²- -> SO₄²⁻)
+      const supContMatch = before.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹])([+-])$/);
+      if (supContMatch) {
+        const supSign = SUPERSCRIPT_MAP[supContMatch[2]];
+        if (supSign) {
+          return replaceCharsBeforeCaret(1, supSign);
+        }
+      }
+
+      return false;
+    }
+
+    function renderSymbolStrip(categoryKey) {
+      activeSymbolCategory = categoryKey;
+      symbolStrip.innerHTML = "";
+      const items = SYMBOL_CATEGORIES[categoryKey] || [];
+      for (const sym of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sym-btn";
+        btn.textContent = sym;
+        btn.title = "Insert " + sym;
+        btn.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+        });
+        btn.addEventListener("click", () => {
+          lastAutoConversion = null;
+          insertTextAtCaret(sym);
+          updateTextDirection();
+          saveState();
+        });
+        symbolStrip.appendChild(btn);
+      }
+
+      symbolTabs.querySelectorAll(".symbol-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.cat === categoryKey);
+      });
+    }
+
+    symbolTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".symbol-tab");
+      if (!tab) return;
+      renderSymbolStrip(tab.dataset.cat);
+      saveUiSettings();
+    });
+
+    function updateAutoUnicodeUI() {
+      autoTypeToggleItem.classList.toggle("active-item", autoUnicodeEnabled);
+    }
+
+    function updateSymbolBarUI() {
+      symbolBar.classList.toggle("show", symbolBarVisible);
+      paletteToggleItem.classList.toggle("active-item", symbolBarVisible);
+    }
+
+    async function saveUiSettings() {
+      await dbSet(UI_SETTINGS_KEY, {
+        autoUnicodeEnabled,
+        symbolBarVisible,
+        activeSymbolCategory
+      });
+    }
+
+    async function loadUiSettings() {
+      const parsed = await dbGet(UI_SETTINGS_KEY);
+      if (parsed && typeof parsed === "object") {
+        if (typeof parsed.autoUnicodeEnabled === "boolean") {
+          autoUnicodeEnabled = parsed.autoUnicodeEnabled;
+        }
+        if (typeof parsed.symbolBarVisible === "boolean") {
+          symbolBarVisible = parsed.symbolBarVisible;
+        }
+        if (parsed.activeSymbolCategory && SYMBOL_CATEGORIES[parsed.activeSymbolCategory]) {
+          activeSymbolCategory = parsed.activeSymbolCategory;
+        }
+      }
+      updateAutoUnicodeUI();
+      updateSymbolBarUI();
+      renderSymbolStrip(activeSymbolCategory);
+    }
+
+    paletteToggleItem.addEventListener("click", () => {
+      symbolBarVisible = !symbolBarVisible;
+      updateSymbolBarUI();
+      saveUiSettings();
+      closeMenus();
+      page.focus();
+    });
+
+    autoTypeToggleItem.addEventListener("click", () => {
+      autoUnicodeEnabled = !autoUnicodeEnabled;
+      lastAutoConversion = null;
+      updateAutoUnicodeUI();
+      saveUiSettings();
+      closeMenus();
+      page.focus();
+    });
+
+    /* =========================================================================
+       EXISTING CHAROITE STATE, FILE I/O, FORMATTING & EXPORTS
+       ========================================================================= */
+    async function saveState() {
       const state = {
         content: page.innerHTML,
         name: documentName.value,
-        fontSize:
-          page.style.fontSize || "16px",
-        customFontName:
-          customFontName,
-        customFontData:
-          customFontData
+        fontSize: page.style.fontSize || "16px",
+        customFontName: customFontName,
+        customFontData: customFontData
       };
 
-      try {
-
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(state)
-        );
-
-      } catch {
-
-        try {
-
-          const smallerState = {
-            content: page.innerHTML,
-            name: documentName.value,
-            fontSize:
-              page.style.fontSize || "16px",
-            customFontName: null,
-            customFontData: null
-          };
-
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(smallerState)
-          );
-
-        } catch {
-        }
-      }
+      await dbSet(DOC_STATE_KEY, state);
     }
 
-
-    function loadState() {
-
-      const saved =
-        localStorage.getItem(
-          STORAGE_KEY
-        );
-
-      if (!saved) {
+    async function loadState() {
+      const state = await dbGet(DOC_STATE_KEY);
+      if (!state || typeof state !== "object") {
         return;
       }
 
-      try {
+      page.innerHTML = state.content || "";
+      documentName.value = state.name || "untitled";
+      page.style.fontSize = state.fontSize || "16px";
+      fontSizeInput.value = parseInt(state.fontSize || "16", 10);
 
-        const state =
-          JSON.parse(saved);
+      updateTextDirection();
 
-        page.innerHTML =
-          state.content || "";
-
-        documentName.value =
-          state.name || "untitled";
-
-        page.style.fontSize =
-          state.fontSize || "16px";
-
-        fontSizeInput.value =
-          parseInt(
-            state.fontSize || "16",
-            10
-          );
-
-
-        updateTextDirection();
-
-        if (
-          state.customFontName &&
-          state.customFontData
-        ) {
-
-          installCustomFont(
-            state.customFontName,
-            state.customFontData
-          );
-        }
-
-      } catch {
+      if (state.customFontName && state.customFontData) {
+        installCustomFont(state.customFontName, state.customFontData);
       }
     }
 
-
+    async function clearState() {
+      await dbDelete(DOC_STATE_KEY);
+    }
 
     function closeMenus() {
-
       fileMenu.classList.remove("show");
       editMenu.classList.remove("show");
+      symbolsMenu.classList.remove("show");
 
       fileButton.classList.remove("active");
       editButton.classList.remove("active");
+      symbolsButton.classList.remove("active");
     }
 
-
-    fileButton.addEventListener(
-      "click",
-      function(event) {
-
-        event.stopPropagation();
-
-        const wasOpen =
-          fileMenu.classList.contains(
-            "show"
-          );
-
-        closeMenus();
-
-        if (!wasOpen) {
-
-          fileMenu.classList.add("show");
-          fileButton.classList.add("active");
-
-        }
+    fileButton.addEventListener("click", function(event) {
+      event.stopPropagation();
+      const wasOpen = fileMenu.classList.contains("show");
+      closeMenus();
+      if (!wasOpen) {
+        fileMenu.classList.add("show");
+        fileButton.classList.add("active");
       }
-    );
+    });
 
-    editButton.addEventListener(
-      "click",
-      function(event) {
-
-        event.stopPropagation();
-
-        const wasOpen =
-          editMenu.classList.contains(
-            "show"
-          );
-
-        closeMenus();
-
-        if (!wasOpen) {
-
-          editMenu.classList.add("show");
-          editButton.classList.add("active");
-
-        }
+    editButton.addEventListener("click", function(event) {
+      event.stopPropagation();
+      const wasOpen = editMenu.classList.contains("show");
+      closeMenus();
+      if (!wasOpen) {
+        editMenu.classList.add("show");
+        editButton.classList.add("active");
       }
-    );
+    });
 
-
-    document.addEventListener(
-      "click",
-      closeMenus
-    );
-
-
-    fileMenu.addEventListener(
-      "click",
-      event => event.stopPropagation()
-    );
-
-
-    editMenu.addEventListener(
-      "click",
-      event => event.stopPropagation()
-    );
-
-
-
-    newButton.addEventListener(
-      "click",
-      function() {
-
-        page.innerHTML = "";
-
-        documentName.value =
-          "untitled";
-
-        page.style.fontSize =
-          "16px";
-
-        page.innerHTML = "";
-        page.dir = "ltr";
-
-        fontSizeInput.value =
-          "16";
-
-
-        customFontName = null;
-        customFontData = null;
-
-
-        const oldStyle =
-          document.getElementById(
-            "custom-font-style"
-          );
-
-        if (oldStyle) {
-          oldStyle.remove();
-        }
-
-
-        page.style.fontFamily = "";
-
-
-        localStorage.removeItem(
-          STORAGE_KEY
-        );
-
-
-        page.focus();
-
-        closeMenus();
+    symbolsButton.addEventListener("click", function(event) {
+      event.stopPropagation();
+      const wasOpen = symbolsMenu.classList.contains("show");
+      closeMenus();
+      if (!wasOpen) {
+        symbolsMenu.classList.add("show");
+        symbolsButton.classList.add("active");
       }
-    );
+    });
 
+    document.addEventListener("click", closeMenus);
+    fileMenu.addEventListener("click", event => event.stopPropagation());
+    editMenu.addEventListener("click", event => event.stopPropagation());
+    symbolsMenu.addEventListener("click", event => event.stopPropagation());
 
+    newButton.addEventListener("click", async function() {
+      page.innerHTML = "";
+      documentName.value = "untitled";
+      page.style.fontSize = "16px";
+      page.dir = "ltr";
+      fontSizeInput.value = "16";
+      customFontName = null;
+      customFontData = null;
+      lastAutoConversion = null;
 
+      const oldStyle = document.getElementById("custom-font-style");
+      if (oldStyle) {
+        oldStyle.remove();
+      }
+
+      page.style.fontFamily = "";
+      await clearState();
+      closeMenus();
+      page.focus();
+    });
 
     function getNodeFormatting(node) {
       const formatting = {
@@ -851,22 +1085,11 @@
       };
 
       let current = node.parentElement;
-
       while (current && current !== page) {
         const tag = current.tagName.toLowerCase();
-
-        if (tag === "b" || tag === "strong") {
-          formatting.bold = true;
-        }
-
-        if (tag === "i" || tag === "em") {
-          formatting.italic = true;
-        }
-
-        if (tag === "u") {
-          formatting.underline = true;
-        }
-
+        if (tag === "b" || tag === "strong") formatting.bold = true;
+        if (tag === "i" || tag === "em") formatting.italic = true;
+        if (tag === "u") formatting.underline = true;
         current = current.parentElement;
       }
 
@@ -881,108 +1104,31 @@
     }
 
     function formattingPrefix(formatting) {
-      if (
-        formatting.bold &&
-        formatting.italic &&
-        formatting.underline
-      ) {
-        return "__***";
-      }
-
-      if (
-        formatting.bold &&
-        formatting.underline
-      ) {
-        return "__**";
-      }
-
-      if (
-        formatting.italic &&
-        formatting.underline
-      ) {
-        return "__*";
-      }
-
-      if (
-        formatting.bold &&
-        formatting.italic
-      ) {
-        return "***";
-      }
-
-      if (formatting.bold) {
-        return "**";
-      }
-
-      if (formatting.italic) {
-        return "*";
-      }
-
-      if (formatting.underline) {
-        return "__";
-      }
-
+      if (formatting.bold && formatting.italic && formatting.underline) return "__***";
+      if (formatting.bold && formatting.underline) return "__**";
+      if (formatting.italic && formatting.underline) return "__*";
+      if (formatting.bold && formatting.italic) return "***";
+      if (formatting.bold) return "**";
+      if (formatting.italic) return "*";
+      if (formatting.underline) return "__";
       return "";
     }
 
     function formattingSuffix(formatting) {
-      if (
-        formatting.bold &&
-        formatting.italic &&
-        formatting.underline
-      ) {
-        return "***__";
-      }
-
-      if (
-        formatting.bold &&
-        formatting.underline
-      ) {
-        return "**__";
-      }
-
-      if (
-        formatting.italic &&
-        formatting.underline
-      ) {
-        return "*__";
-      }
-
-      if (
-        formatting.bold &&
-        formatting.italic
-      ) {
-        return "***";
-      }
-
-      if (formatting.bold) {
-        return "**";
-      }
-
-      if (formatting.italic) {
-        return "*";
-      }
-
-      if (formatting.underline) {
-        return "__";
-      }
-
+      if (formatting.bold && formatting.italic && formatting.underline) return "***__";
+      if (formatting.bold && formatting.underline) return "**__";
+      if (formatting.italic && formatting.underline) return "*__";
+      if (formatting.bold && formatting.italic) return "***";
+      if (formatting.bold) return "**";
+      if (formatting.italic) return "*";
+      if (formatting.underline) return "__";
       return "";
     }
 
     function getEmbeddedFontInfo() {
-      if (!customFontData) {
-        return null;
-      }
-
-      const match = customFontData.match(
-        /^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/
-      );
-
-      if (!match) {
-        return null;
-      }
-
+      if (!customFontData) return null;
+      const match = customFontData.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/);
+      if (!match) return null;
       return {
         mime: match[1],
         base64: match[2]
@@ -997,20 +1143,10 @@
 
       function imageToken(node) {
         const src = node.getAttribute("src") || "";
-        const width = Math.round(
-          node.getBoundingClientRect().width || node.width || 0
-        );
-        const height = Math.round(
-          node.getBoundingClientRect().height || node.height || 0
-        );
-
-        const match = src.match(
-          /^data:(image\/[A-Za-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/i
-        );
-
-        if (!match) {
-          return "";
-        }
+        const width = Math.round(node.getBoundingClientRect().width || node.width || 0);
+        const height = Math.round(node.getBoundingClientRect().height || node.height || 0);
+        const match = src.match(/^data:(image\/[A-Za-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/i);
+        if (!match) return "";
 
         return (
           '[image="' +
@@ -1028,67 +1164,36 @@
       function serializeInline(node) {
         if (node.nodeType === Node.TEXT_NODE) {
           const text = escapeCharoiteText(node.nodeValue);
-
-          if (!text) {
-            return "";
-          }
-
+          if (!text) return "";
           const formatting = getNodeFormatting(node);
-
-          return (
-            formattingPrefix(formatting) +
-            text +
-            formattingSuffix(formatting)
-          );
+          return formattingPrefix(formatting) + text + formattingSuffix(formatting);
         }
 
-        if (node.nodeType !== Node.ELEMENT_NODE) {
-          return "";
-        }
-
+        if (node.nodeType !== Node.ELEMENT_NODE) return "";
         const tag = node.tagName.toLowerCase();
 
-        if (tag === "br") {
-          return "\n";
-        }
-
-        if (tag === "img") {
-          return imageToken(node);
-        }
-
-        if (blockTags.has(tag)) {
-          return serializeBlock(node);
-        }
+        if (tag === "br") return "\n";
+        if (tag === "img") return imageToken(node);
+        if (blockTags.has(tag)) return serializeBlock(node);
 
         let output = "";
-
         for (const child of node.childNodes) {
           output += serializeInline(child);
         }
-
         return output;
       }
 
       function serializeBlock(node) {
         let output = "";
-
         for (const child of node.childNodes) {
-          if (
-            child.nodeType === Node.ELEMENT_NODE &&
-            blockTags.has(child.tagName.toLowerCase())
-          ) {
+          if (child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName.toLowerCase())) {
             const childText = serializeBlock(child);
-
-            if (output && !output.endsWith("\n")) {
-              output += "\n";
-            }
-
+            if (output && !output.endsWith("\n")) output += "\n";
             output += childText;
           } else {
             output += serializeInline(child);
           }
         }
-
         return output;
       }
 
@@ -1103,18 +1208,10 @@
       }
 
       for (const child of page.childNodes) {
-        if (
-          child.nodeType === Node.ELEMENT_NODE &&
-          blockTags.has(child.tagName.toLowerCase())
-        ) {
+        if (child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName.toLowerCase())) {
           flushInline();
-
           const blockText = serializeBlock(child);
-
-          if (output && !output.endsWith("\n")) {
-            output += "\n";
-          }
-
+          if (output && !output.endsWith("\n")) output += "\n";
           output += blockText;
         } else {
           pendingInline += serializeInline(child);
@@ -1122,89 +1219,56 @@
       }
 
       flushInline();
-
       return output;
     }
 
-function escapeHeaderValue(value) {
-  return String(value)
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"');
-}
+    function escapeHeaderValue(value) {
+      return String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"');
+    }
 
-function parseCharoiteHeader(line) {
-  const match =
-    line.match(/^\s*\[(.*)\]\s*$/);
+    function parseCharoiteHeader(line) {
+      const match = line.match(/^\s*\[(.*)\]\s*$/);
+      if (!match) return null;
 
-  if (!match) {
-    return null;
-  }
+      const attributes = {};
+      const attributePattern = /([A-Za-z0-9_-]+)\s*=\s*"((?:\\.|[^"])*)"/g;
+      let attributeMatch;
 
-  const attributes = {};
+      while ((attributeMatch = attributePattern.exec(match[1])) !== null) {
+        const key = attributeMatch[1];
+        const value = attributeMatch[2].replace(/\\(["\\])/g, "$1");
+        attributes[key] = value;
+      }
 
-  const attributePattern =
-    /([A-Za-z0-9_-]+)\s*=\s*"((?:\\.|[^"])*)"/g;
+      return attributes;
+    }
 
-  let attributeMatch;
+    function makeCharoiteFile() {
+      const font = getEmbeddedFontInfo();
+      const content = charoiteFromDom();
+      const fontSize = parseInt(page.style.fontSize || "16", 10) || 16;
+      const docTitle = documentName.value.trim() || "untitled";
 
-  while (
-    (attributeMatch =
-      attributePattern.exec(match[1])) !== null
-  ) {
-    const key =
-      attributeMatch[1];
-
-    const value =
-      attributeMatch[2].replace(
-        /\\(["\\])/g,
-        "$1"
-      );
-
-    attributes[key] = value;
-  }
-
-  return attributes;
-}
-
-
-function makeCharoiteFile() {
-  const font =
-    getEmbeddedFontInfo();
-
-  const content =
-    charoiteFromDom();
-
-  const fontSize =
-    parseInt(page.style.fontSize || "16", 10) || 16;
-
-  let header =
-    '[file="charoite", font-size="' +
-    fontSize +
-    '"';
-
-  if (font) {
-    header +=
-      ', font-mime="' +
-      escapeHeaderValue(font.mime) +
-      '"';
-
-    header +=
-      ', font-base64="' +
-      escapeHeaderValue(font.base64) +
-      '"';
-  }
-
-  header += "]";
-
-  return (
-    header +
-    "\n\n" +
-    content
-  );
-}
+      let header =
+        '[file="charoite", name="' +
+        escapeHeaderValue(docTitle) +
+        '", font-size="' +
+        fontSize +
+        '"';
+      if (font) {
+        header += ', font-mime="' + escapeHeaderValue(font.mime) + '"';
+        header += ', font-base64="' + escapeHeaderValue(font.base64) + '"';
+      }
+      header += "]";
+      return header + "\n\n" + content;
+    }
 
     function plainTextFromDom() {
-      return page.innerText.replace(/\u00a0/g, " ");
+      const raw = page.innerText.replace(/\u00a0/g, " ");
+      const lines = raw.split(/\r?\n/);
+      return lines.map(line => "  " + line).join("\n");
     }
 
     function getStrongTextDirection(text) {
@@ -1213,7 +1277,6 @@ function makeCharoiteFile() {
 
       for (const char of text) {
         const code = char.codePointAt(0);
-
         if (
           (code >= 0x0590 && code <= 0x08ff) ||
           (code >= 0xfb1d && code <= 0xfdff) ||
@@ -1237,33 +1300,19 @@ function makeCharoiteFile() {
         }
       }
 
-      if (!rtl && !ltr) {
-        return "ltr";
-      }
-
-      if (rtl > ltr) {
-        return "rtl";
-      }
-
-      if (ltr > rtl) {
-        return "ltr";
-      }
-
+      if (!rtl && !ltr) return "ltr";
+      if (rtl > ltr) return "rtl";
+      if (ltr > rtl) return "ltr";
       return null;
     }
 
     function updateTextDirection() {
-        const direction =
-          getStrongTextDirection(page.innerText);
-
-        page.dir = direction || "ltr";
-      }
+      const direction = getStrongTextDirection(page.innerText);
+      page.dir = direction || "ltr";
+    }
 
     async function saveTextFile(text, filename) {
-      const blob = new Blob(
-        [text],
-        { type: "text/plain;charset=utf-8" }
-      );
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
 
       if (window.showSaveFilePicker) {
         try {
@@ -1275,12 +1324,8 @@ function makeCharoiteFile() {
                   ? "Charoite file"
                   : "Text file",
                 accept: filename.toLowerCase().endsWith(".charoite")
-                  ? {
-                      "application/x-charoite": [".charoite"]
-                    }
-                  : {
-                      "text/plain": [".txt"]
-                    }
+                  ? { "application/x-charoite": [".charoite"] }
+                  : { "text/plain": [".txt"] }
               }
             ]
           });
@@ -1290,124 +1335,81 @@ function makeCharoiteFile() {
           await writable.close();
           return true;
         } catch (error) {
-          if (error && error.name === "AbortError") {
-            return false;
-          }
-          console.error("Could not use the save dialog:", error);
+          if (error && error.name === "AbortError") return false;
         }
       }
 
       try {
-        const file = new File([blob], filename, {
-          type: "text/plain"
-        });
-
-        if (navigator.share &&
-            navigator.canShare &&
-            navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: filename
-          });
+        const file = new File([blob], filename, { type: "text/plain" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
           return true;
         }
       } catch (error) {
-        if (error && error.name === "AbortError") {
-          return false;
-        }
-        console.error("Could not use the mobile share sheet:", error);
+        if (error && error.name === "AbortError") return false;
       }
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-
       link.href = url;
       link.download = filename;
-
       document.body.appendChild(link);
       link.click();
       link.remove();
-
       URL.revokeObjectURL(url);
       return true;
     }
 
     function isEscaped(text, index) {
       let slashCount = 0;
-
       for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) {
         slashCount++;
       }
-
       return slashCount % 2 === 1;
     }
 
     function findClosingToken(text, token, start) {
       let index = start;
-
       while (index < text.length) {
         const found = text.indexOf(token, index);
-
-        if (found === -1) {
-          return -1;
-        }
-
-        if (!isEscaped(text, found)) {
-          return found;
-        }
-
+        if (found === -1) return -1;
+        if (!isEscaped(text, found)) return found;
         index = found + token.length;
       }
-
       return -1;
     }
 
     function appendParsedText(parent, text) {
       let buffer = "";
-
       function flush() {
         if (buffer) {
-          parent.appendChild(
-            document.createTextNode(buffer)
-          );
+          parent.appendChild(document.createTextNode(buffer));
           buffer = "";
         }
       }
 
       for (let i = 0; i < text.length; i++) {
         const char = text[i];
-
         if (char === "\\") {
           const next = text[i + 1];
-
-          if (
-            next === "\\" ||
-            next === "*" ||
-            next === "_"
-          ) {
+          if (next === "\\" || next === "*" || next === "_") {
             buffer += next;
             i++;
             continue;
           }
         }
-
         if (char === "\n") {
           flush();
-          parent.appendChild(
-            document.createElement("br")
-          );
+          parent.appendChild(document.createElement("br"));
           continue;
         }
-
         buffer += char;
       }
-
       flush();
     }
 
     function appendParsedImage(parent, type, width, height, base64) {
       const image = document.createElement("img");
-
       const safeType = String(type || "png").toLowerCase();
       const mime =
         safeType === "jpg" || safeType === "jpeg"
@@ -1418,16 +1420,10 @@ function makeCharoiteFile() {
               ? "image/webp"
               : "image/png";
 
-      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64 || "")) {
-        return;
-      }
-
+      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64 || "")) return;
       const numericWidth = Number(width);
       const numericHeight = Number(height);
-
-      if (!Number.isFinite(numericWidth) || !Number.isFinite(numericHeight)) {
-        return;
-      }
+      if (!Number.isFinite(numericWidth) || !Number.isFinite(numericHeight)) return;
 
       image.src = "data:" + mime + ";base64," + base64;
       image.width = Math.max(1, Math.round(numericWidth));
@@ -1435,7 +1431,6 @@ function makeCharoiteFile() {
       image.style.maxWidth = "100%";
       image.style.height = "auto";
       image.draggable = true;
-
       parent.appendChild(image);
     }
 
@@ -1446,11 +1441,7 @@ function makeCharoiteFile() {
 
     function parseImageToken(token) {
       const match = token.match(/^\[image="([A-Za-z0-9.+-]+)",\s*width="([0-9]+)",\s*height="([0-9]+)",\s*base64="([A-Za-z0-9+/=]+)"\]$/i);
-
-      if (!match) {
-        return null;
-      }
-
+      if (!match) return null;
       return {
         type: match[1],
         width: match[2],
@@ -1461,79 +1452,32 @@ function makeCharoiteFile() {
 
     function parseCharoite(text) {
       const fragment = document.createDocumentFragment();
-
       const patterns = [
-        {
-          open: "__***",
-          close: "***__",
-          tags: ["u", "strong", "em"]
-        },
-        {
-          open: "__**",
-          close: "**__",
-          tags: ["u", "strong"]
-        },
-        {
-          open: "__*",
-          close: "*__",
-          tags: ["u", "em"]
-        },
-        {
-          open: "***",
-          close: "***",
-          tags: ["strong", "em"]
-        },
-        {
-          open: "**",
-          close: "**",
-          tags: ["strong"]
-        },
-        {
-          open: "__",
-          close: "__",
-          tags: ["u"]
-        },
-        {
-          open: "*",
-          close: "*",
-          tags: ["em"]
-        }
+        { open: "__***", close: "***__", tags: ["u", "strong", "em"] },
+        { open: "__**", close: "**__", tags: ["u", "strong"] },
+        { open: "__*", close: "*__", tags: ["u", "em"] },
+        { open: "***", close: "***", tags: ["strong", "em"] },
+        { open: "**", close: "**", tags: ["strong"] },
+        { open: "__", close: "__", tags: ["u"] },
+        { open: "*", close: "*", tags: ["em"] }
       ];
 
       function parseRange(parent, source, start, end) {
         let plainStart = start;
-
         function flushPlain(until) {
-          if (until <= plainStart) {
-            return;
-          }
-
-          appendParsedText(
-            parent,
-            source.slice(plainStart, until)
-          );
+          if (until <= plainStart) return;
+          appendParsedText(parent, source.slice(plainStart, until));
         }
 
         let i = start;
-
         while (i < end) {
           if (source.startsWith("[image=", i)) {
             const tokenEnd = findImageTokenEnd(source, i + 7);
-
             if (tokenEnd !== -1 && tokenEnd < end) {
-              const imageInfo = parseImageToken(
-                source.slice(i, tokenEnd + 1)
-              );
-
+              const imageInfo = parseImageToken(source.slice(i, tokenEnd + 1));
               if (imageInfo) {
                 flushPlain(i);
-                appendParsedImage(
-                  parent,
-                  imageInfo.type,
-                  imageInfo.width,
-                  imageInfo.height,
-                  imageInfo.base64
-                );
+                appendParsedImage(parent, imageInfo.type, imageInfo.width, imageInfo.height, imageInfo.base64);
                 i = tokenEnd + 1;
                 plainStart = i;
                 continue;
@@ -1547,27 +1491,11 @@ function makeCharoiteFile() {
           }
 
           let matched = null;
-
           for (const pattern of patterns) {
-            if (
-              source.startsWith(pattern.open, i) &&
-              i + pattern.open.length <= end
-            ) {
-              const closeIndex =
-                findClosingToken(
-                  source,
-                  pattern.close,
-                  i + pattern.open.length
-                );
-
-              if (
-                closeIndex !== -1 &&
-                closeIndex < end
-              ) {
-                matched = {
-                  pattern,
-                  closeIndex
-                };
+            if (source.startsWith(pattern.open, i) && i + pattern.open.length <= end) {
+              const closeIndex = findClosingToken(source, pattern.close, i + pattern.open.length);
+              if (closeIndex !== -1 && closeIndex < end) {
+                matched = { pattern, closeIndex };
                 break;
               }
             }
@@ -1579,475 +1507,338 @@ function makeCharoiteFile() {
           }
 
           flushPlain(i);
-
-          const elementStack = [];
           let container = parent;
-
           for (const tag of matched.pattern.tags) {
-            const element =
-              document.createElement(tag);
-
+            const element = document.createElement(tag);
             container.appendChild(element);
-            elementStack.push(element);
             container = element;
           }
 
-          parseRange(
-            container,
-            source,
-            i + matched.pattern.open.length,
-            matched.closeIndex
-          );
-
-          i =
-            matched.closeIndex +
-            matched.pattern.close.length;
-
+          parseRange(container, source, i + matched.pattern.open.length, matched.closeIndex);
+          i = matched.closeIndex + matched.pattern.close.length;
           plainStart = i;
         }
 
         flushPlain(end);
       }
 
-      parseRange(
-        fragment,
-        text,
-        0,
-        text.length
-      );
-
+      parseRange(fragment, text, 0, text.length);
       return fragment;
     }
 
-function setLoadedDocumentName(filename) {
-  const name =
-    filename.replace(
-      /\.(txt|charoite)$/i,
-      ""
-    );
-
-  documentName.value =
-    name || "untitled";
-}
-
-
-function loadCharoite(text) {
-
-  text = text.replace(/\r\n?/g, "\n");
-
-  const firstNewline =
-    text.indexOf("\n");
-
-  if (firstNewline === -1) {
-    page.textContent = text;
-    return;
-  }
-
-  const headerLine =
-    text
-      .slice(0, firstNewline)
-      .replace(/\r$/, "");
-
-  const attributes =
-    parseCharoiteHeader(headerLine);
-
-
-  if (
-    !attributes ||
-    attributes.file !== "charoite"
-  ) {
-    page.textContent = text;
-    return;
-  }
-
-
-  let contentStart =
-    firstNewline + 1;
-
-  if (
-    text.startsWith(
-      "\n",
-      contentStart
-    )
-  ) {
-    contentStart += 1;
-  }
-
-  const content =
-    text.slice(contentStart);
-
-
-  const savedFontSize =
-    parseInt(attributes["font-size"], 10);
-
-  if (
-    Number.isFinite(savedFontSize)
-  ) {
-    const clampedFontSize =
-      Math.max(6, Math.min(200, savedFontSize));
-
-    page.style.fontSize =
-      clampedFontSize + "px";
-
-    fontSizeInput.value =
-      clampedFontSize;
-  }
-
-
-
-  const fontMime =
-    attributes["font-mime"];
-
-  const fontBase64 =
-    attributes["font-base64"];
-
-  const validBase64 =
-    typeof fontBase64 === "string" &&
-    fontBase64.length > 0 &&
-    /^[A-Za-z0-9+/]*={0,2}$/.test(
-      fontBase64
-    );
-
-  const validMime =
-    typeof fontMime === "string" &&
-    (
-      /^font\/[A-Za-z0-9.+-]+$/i.test(
-        fontMime
-      ) ||
-      fontMime ===
-        "application/octet-stream"
-    );
-
-  if (
-    validBase64 &&
-    validMime
-  ) {
-    const dataUrl =
-      "data:" +
-      fontMime +
-      ";base64," +
-      fontBase64;
-
-    installCustomFont(
-      "luni-custom-font",
-      dataUrl
-    );
-  } else {
-    customFontName = null;
-    customFontData = null;
-
-    const oldStyle =
-      document.getElementById(
-        "custom-font-style"
-      );
-
-    if (oldStyle) {
-      oldStyle.remove();
+    function setLoadedDocumentName(filename) {
+      const name = filename.replace(/\.(txt|charoite)$/i, "");
+      documentName.value = name || "untitled";
     }
 
-    page.style.fontFamily = "";
-  }
-
-
-  page.innerHTML = "";
-
-  page.appendChild(
-    parseCharoite(content)
-  );
-
-  updateTextDirection();
-}
-
-
-    loadButton.addEventListener(
-      "click",
-      function() {
-        loadInput.click();
-        closeMenus();
+    function loadCharoite(text, fallbackFilename) {
+      text = text.replace(/\r\n?/g, "\n");
+      const firstNewline = text.indexOf("\n");
+      if (firstNewline === -1) {
+        page.textContent = text;
+        if (fallbackFilename) setLoadedDocumentName(fallbackFilename);
+        return;
       }
-    );
 
-    loadInput.addEventListener(
-      "change",
-      function(event) {
-        const file =
-          event.target.files[0];
+      const headerLine = text.slice(0, firstNewline).replace(/\r$/, "");
+      const attributes = parseCharoiteHeader(headerLine);
 
-        if (!file) {
-          return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-          const text =
-            e.target.result;
-
-          loadCharoite(text);
-
-          setLoadedDocumentName(file.name);
-
-          saveState();
-          page.focus();
-        };
-
-        reader.readAsText(file);
-        loadInput.value = "";
+      if (!attributes || attributes.file !== "charoite") {
+        page.textContent = text;
+        if (fallbackFilename) setLoadedDocumentName(fallbackFilename);
+        return;
       }
-    );
 
-
-    saveButton.addEventListener(
-      "click",
-      function() {
-        const text =
-          makeCharoiteFile();
-
-        const name =
-          documentName.value.trim()
-          || "untitled";
-
-        const filename =
-          name.replace(
-            /\.(txt|charoite)$/i,
-            ""
-          ) + ".charoite";
-
-        saveTextFile(
-          text,
-          filename
-        ).then(function(saved) {
-          if (saved) {
-            saveState();
-            closeMenus();
-          }
-        });
-        closeMenus();
+      if (typeof attributes.name === "string" && attributes.name.trim().length > 0) {
+        documentName.value = attributes.name;
+      } else if (fallbackFilename) {
+        setLoadedDocumentName(fallbackFilename);
       }
-    );
 
-
-    importButton.addEventListener(
-      "click",
-      function() {
-        importInput.click();
-        closeMenus();
+      let contentStart = firstNewline + 1;
+      if (text.startsWith("\n", contentStart)) {
+        contentStart += 1;
       }
-    );
 
+      const content = text.slice(contentStart);
+      const savedFontSize = parseInt(attributes["font-size"], 10);
 
-    importInput.addEventListener(
-      "change",
-      function(event) {
-        const file = event.target.files[0];
-
-        if (!file) {
-          return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-          page.textContent = e.target.result;
-          updateTextDirection();
-          setLoadedDocumentName(file.name);
-          saveState();
-          page.focus();
-        };
-
-        reader.readAsText(file);
-        importInput.value = "";
+      if (Number.isFinite(savedFontSize)) {
+        const clampedFontSize = Math.max(6, Math.min(200, savedFontSize));
+        page.style.fontSize = clampedFontSize + "px";
+        fontSizeInput.value = clampedFontSize;
       }
-    );
 
+      const fontMime = attributes["font-mime"];
+      const fontBase64 = attributes["font-base64"];
+      const validBase64 =
+        typeof fontBase64 === "string" &&
+        fontBase64.length > 0 &&
+        /^[A-Za-z0-9+/]*={0,2}$/.test(fontBase64);
 
-    exportTxtButton.addEventListener(
-      "click",
-      function() {
-        const text = plainTextFromDom();
-        const name = documentName.value.trim() || "untitled";
-        const filename =
-          name.replace(/\.(txt|charoite)$/i, "") + ".txt";
+      const validMime =
+        typeof fontMime === "string" &&
+        (/^font\/[A-Za-z0-9.+-]+$/i.test(fontMime) || fontMime === "application/octet-stream");
 
-        saveTextFile(text, filename).then(function(saved) {
-          if (saved) {
-            saveState();
-          }
-        });
-
-        closeMenus();
+      if (validBase64 && validMime) {
+        const dataUrl = "data:" + fontMime + ";base64," + fontBase64;
+        installCustomFont("luni-custom-font", dataUrl);
+      } else {
+        customFontName = null;
+        customFontData = null;
+        const oldStyle = document.getElementById("custom-font-style");
+        if (oldStyle) oldStyle.remove();
+        page.style.fontFamily = "";
       }
-    );
 
+      page.innerHTML = "";
+      page.appendChild(parseCharoite(content));
+      updateTextDirection();
+    }
+
+    loadButton.addEventListener("click", function() {
+      loadInput.click();
+      closeMenus();
+    });
+
+    loadInput.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        loadCharoite(e.target.result, file.name);
+        saveState();
+        page.focus();
+      };
+      reader.readAsText(file);
+      loadInput.value = "";
+    });
+
+    saveButton.addEventListener("click", function() {
+      const text = makeCharoiteFile();
+      const name = documentName.value.trim() || "untitled";
+      const safeFileBase = name.replace(/[\\/:*?"<>|]/g, "_").replace(/\.(txt|charoite)$/i, "") || "untitled";
+      const filename = safeFileBase + ".charoite";
+
+      saveTextFile(text, filename).then(function(saved) {
+        if (saved) saveState();
+      });
+      closeMenus();
+    });
+
+    importButton.addEventListener("click", function() {
+      importInput.click();
+      closeMenus();
+    });
+
+    importInput.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        page.textContent = e.target.result;
+        updateTextDirection();
+        setLoadedDocumentName(file.name);
+        saveState();
+        page.focus();
+      };
+      reader.readAsText(file);
+      importInput.value = "";
+    });
+
+    exportTxtButton.addEventListener("click", function() {
+      const text = plainTextFromDom();
+      const name = documentName.value.trim() || "untitled";
+      const safeFileBase = name.replace(/[\\/:*?"<>|]/g, "_").replace(/\.(txt|charoite)$/i, "") || "untitled";
+      const filename = safeFileBase + ".txt";
+
+      saveTextFile(text, filename).then(function(saved) {
+        if (saved) saveState();
+      });
+      closeMenus();
+    });
 
     async function renderDocumentToCanvas() {
       const pageStyle = getComputedStyle(page);
-      const width = Math.max(1, Math.ceil(page.clientWidth));
-      const paddingLeft = parseFloat(pageStyle.paddingLeft) || 0;
-      const paddingRight = parseFloat(pageStyle.paddingRight) || 0;
-      const paddingTop = parseFloat(pageStyle.paddingTop) || 0;
-      const paddingBottom = parseFloat(pageStyle.paddingBottom) || 0;
-      const contentWidth = Math.max(
-        1,
-        width - paddingLeft - paddingRight
-      );
+      const rootStyle = window.getComputedStyle(document.documentElement);
+      const width = Math.max(320, Math.ceil(page.clientWidth));
+
+      const exportMarginX = 36;
+      const exportMarginY = 32;
+      const innerPadX = 12;
+      const innerPadY = 8;
+
+      const leftBound = exportMarginX + innerPadX;
+      const rightBound = width - exportMarginX - innerPadX;
+      const topStart = exportMarginY + innerPadY;
+      const contentWidth = Math.max(40, rightBound - leftBound);
+
       const defaultFontSize = parseFloat(pageStyle.fontSize) || 16;
-      const defaultLineHeight =
-        parseFloat(pageStyle.lineHeight) ||
-        defaultFontSize * 1.65;
-      const estimatedHeight = Math.max(
-        page.scrollHeight,
-        paddingTop + paddingBottom + defaultLineHeight
+      const defaultLineHeight = Math.max(
+        defaultFontSize * 1.65,
+        parseFloat(pageStyle.lineHeight) || defaultFontSize * 1.65
       );
-      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const baseFontFamily = customFontName
+        ? `"${customFontName}", ${rootStyle.getPropertyValue("--ui-font") || pageStyle.fontFamily}`
+        : (rootStyle.getPropertyValue("--ui-font") || pageStyle.fontFamily);
 
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.ceil(width * scale);
-      canvas.height = Math.ceil(estimatedHeight * scale);
-
-      const context = canvas.getContext("2d");
-      if (!context) {
-        throw new Error("Could not create a canvas.");
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch {
+        }
       }
 
-      context.scale(scale, scale);
-      context.fillStyle = pageStyle.backgroundColor || "white";
-      context.fillRect(0, 0, width, estimatedHeight);
-      context.textBaseline = "alphabetic";
+      // Measure layout first in a dedicated offscreen flow so long lines, complex scripts (like Thai),
+      // formulas, line breaks, and images never clip against the edges or overestimate blank height.
+      const measureCanvas = document.createElement("canvas");
+      const mCtx = measureCanvas.getContext("2d");
+      if (!mCtx) throw new Error("Could not create a canvas.");
 
-      let x = paddingLeft;
-      let y = paddingTop;
+      const drawOps = [];
+      let x = leftBound;
+      let y = topStart;
       let lineHeight = defaultLineHeight;
       let lineDirection = page.dir === "rtl" ? "rtl" : "ltr";
-      let maxY = y;
+      let maxY = y + defaultLineHeight;
 
-      function resetLine(direction) {
-        lineDirection = direction || "ltr";
+      function lineHome(dir) {
+        return dir === "rtl" ? rightBound : leftBound;
+      }
+
+      function resetLine(dir) {
+        lineDirection = dir || "ltr";
         lineHeight = defaultLineHeight;
-        x = lineDirection === "rtl"
-          ? width - paddingRight
-          : paddingLeft;
+        x = lineHome(lineDirection);
       }
 
-      function newLine(direction) {
+      function newLine(dir) {
         y += lineHeight;
-        resetLine(direction || lineDirection);
-        maxY = Math.max(maxY, y);
+        resetLine(dir || lineDirection);
+        maxY = Math.max(maxY, y + defaultLineHeight);
       }
 
-      function applyTextStyle(style) {
+      function buildFontString(style, sizeOverride) {
         const fontStyle = style.fontStyle || "normal";
         const fontWeight = style.fontWeight || "400";
-        const fontSize = parseFloat(style.fontSize) || defaultFontSize;
-        const fontFamily = style.fontFamily || pageStyle.fontFamily;
-
-        context.font =
-          fontStyle + " " +
-          fontWeight + " " +
-          fontSize + "px " +
-          fontFamily;
-
-        context.fillStyle =
-          style.color || pageStyle.color || "black";
-
-        lineHeight =
-          parseFloat(style.lineHeight) ||
-          fontSize * 1.65;
+        const fontSize = sizeOverride || parseFloat(style.fontSize) || defaultFontSize;
+        const fontFamily = customFontName
+          ? `"${customFontName}", ${style.fontFamily || baseFontFamily}`
+          : (style.fontFamily || baseFontFamily);
+        return `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
       }
 
-      function drawChunk(text, style, direction) {
-        if (!text) return;
+      function breakLongWord(token, fontStr, maxW) {
+        mCtx.font = fontStr;
+        if (mCtx.measureText(token).width <= maxW) return [token];
 
-        applyTextStyle(style);
-
-        const dir = direction === "rtl" ? "rtl" : "ltr";
-        context.direction = dir;
-        context.textAlign = dir === "rtl" ? "right" : "left";
-
-        const parts = text.split(/(\s+)/);
-
-        for (const part of parts) {
-          if (!part) continue;
-
-          const measured = context.measureText(part).width;
-
-          if (dir === "ltr") {
-            if (
-              x + measured > width - paddingRight &&
-              x > paddingLeft
-            ) {
-              newLine(dir);
-            }
-
-            context.fillText(
-              part,
-              x,
-              y + lineHeight -
-                (lineHeight -
-                  (parseFloat(style.fontSize) || defaultFontSize)) / 2
-            );
-
-            if (
-              style.textDecorationLine &&
-              style.textDecorationLine.includes("underline")
-            ) {
-              const underlineY = y + lineHeight + 1;
-
-              context.fillRect(
-                x,
-                underlineY,
-                measured,
-                Math.max(
-                  1,
-                  (parseFloat(style.fontSize) || defaultFontSize) / 14
-                )
-              );
-            }
-
-            x += measured;
+        const chunks = [];
+        let current = "";
+        for (const ch of token) {
+          const candidate = current + ch;
+          if (current && mCtx.measureText(candidate).width > maxW) {
+            chunks.push(current);
+            current = ch;
           } else {
-            if (
-              x - measured < paddingLeft &&
-              x < width - paddingRight
-            ) {
-              newLine(dir);
-            }
-
-            context.fillText(
-              part,
-              x,
-              y + lineHeight -
-                (lineHeight -
-                  (parseFloat(style.fontSize) || defaultFontSize)) / 2
-            );
-
-            if (
-              style.textDecorationLine &&
-              style.textDecorationLine.includes("underline")
-            ) {
-              const underlineY = y + lineHeight + 1;
-
-              context.fillRect(
-                x - measured,
-                underlineY,
-                measured,
-                Math.max(
-                  1,
-                  (parseFloat(style.fontSize) || defaultFontSize) / 14
-                )
-              );
-            }
-
-            x -= measured;
+            current = candidate;
           }
         }
-
-        maxY = Math.max(maxY, y + lineHeight);
+        if (current) chunks.push(current);
+        return chunks;
       }
 
-      async function drawImage(node) {
-        const src = node.getAttribute("src") || "";
+      function layoutTextRun(text, style, direction) {
+        if (!text) return;
+        const normalized = text.replace(/\u00a0/g, " ");
+        const dir = direction === "rtl" ? "rtl" : "ltr";
+        const fontSize = parseFloat(style.fontSize) || defaultFontSize;
+        const runLineHeight = Math.max(fontSize * 1.65, parseFloat(style.lineHeight) || fontSize * 1.65);
+        const fontStr = buildFontString(style, fontSize);
+        const color = style.color || "#eee5f8";
+        const underline = Boolean(style.textDecorationLine && style.textDecorationLine.includes("underline"));
 
+        mCtx.font = fontStr;
+
+        // Split into words and whitespace while keeping non-breaking / grouped tokens intact
+        const tokens = normalized.split(/(\s+)/);
+        for (const rawToken of tokens) {
+          if (!rawToken) continue;
+
+          if (/^\s+$/.test(rawToken)) {
+            if (x === lineHome(dir)) {
+              continue;
+            }
+            const spaceW = mCtx.measureText(rawToken).width;
+            if (dir === "ltr") {
+              if (x + spaceW > rightBound) {
+                newLine(dir);
+                continue;
+              }
+              x += spaceW;
+            } else {
+              if (x - spaceW < leftBound) {
+                newLine(dir);
+                continue;
+              }
+              x -= spaceW;
+            }
+            lineHeight = Math.max(lineHeight, runLineHeight);
+            maxY = Math.max(maxY, y + lineHeight);
+            continue;
+          }
+
+          const pieces = breakLongWord(rawToken, fontStr, contentWidth);
+          for (const piece of pieces) {
+            const w = mCtx.measureText(piece).width;
+
+            if (dir === "ltr") {
+              if (x + w > rightBound && x > leftBound) {
+                newLine(dir);
+              }
+              drawOps.push({
+                type: "text",
+                text: piece,
+                x: x,
+                y: y,
+                width: w,
+                fontSize: fontSize,
+                lineHeight: runLineHeight,
+                font: fontStr,
+                color: color,
+                underline: underline,
+                dir: "ltr"
+              });
+              x += w;
+            } else {
+              if (x - w < leftBound && x < rightBound) {
+                newLine(dir);
+              }
+              drawOps.push({
+                type: "text",
+                text: piece,
+                x: x,
+                y: y,
+                width: w,
+                fontSize: fontSize,
+                lineHeight: runLineHeight,
+                font: fontStr,
+                color: color,
+                underline: underline,
+                dir: "rtl"
+              });
+              x -= w;
+            }
+
+            lineHeight = Math.max(lineHeight, runLineHeight);
+            maxY = Math.max(maxY, y + lineHeight);
+          }
+        }
+      }
+
+      async function layoutImageNode(node) {
+        const src = node.getAttribute("src") || "";
         if (!/^data:image\//i.test(src)) {
           newLine(lineDirection);
           return;
@@ -2055,286 +1846,257 @@ function loadCharoite(text) {
 
         const image = new Image();
         image.src = src;
+        try {
+          await new Promise((resolve, reject) => {
+            if (image.complete && image.naturalWidth > 0) return resolve();
+            image.onload = resolve;
+            image.onerror = reject;
+          });
+        } catch {
+          return;
+        }
 
-        await new Promise(function(resolve, reject) {
-          image.onload = resolve;
-          image.onerror = reject;
-        });
+        let imgW = Math.round(node.getBoundingClientRect().width || node.width || image.naturalWidth || 1);
+        let imgH = Math.round(node.getBoundingClientRect().height || node.height || image.naturalHeight || 1);
 
-        let imageWidth = Math.round(
-          node.getBoundingClientRect().width ||
-          node.width ||
-          image.naturalWidth ||
-          1
-        );
-
-        let imageHeight = Math.round(
-          node.getBoundingClientRect().height ||
-          node.height ||
-          image.naturalHeight ||
-          1
-        );
-
-        if (imageWidth > contentWidth) {
-          const ratio = contentWidth / imageWidth;
-          imageWidth = Math.max(1, Math.round(imageWidth * ratio));
-          imageHeight = Math.max(1, Math.round(imageHeight * ratio));
+        if (imgW > contentWidth) {
+          const ratio = contentWidth / imgW;
+          imgW = Math.max(1, Math.round(imgW * ratio));
+          imgH = Math.max(1, Math.round(imgH * ratio));
         }
 
         if (lineDirection === "rtl") {
-          if (
-            x - imageWidth < paddingLeft &&
-            x < width - paddingRight
-          ) {
-            newLine("rtl");
-          }
-
-          context.drawImage(
-            image,
-            x - imageWidth,
-            y,
-            imageWidth,
-            imageHeight
-          );
-
-          x -= imageWidth;
+          if (x - imgW < leftBound && x < rightBound) newLine("rtl");
+          drawOps.push({
+            type: "image",
+            image: image,
+            x: x - imgW,
+            y: y,
+            width: imgW,
+            height: imgH
+          });
+          x -= imgW;
         } else {
-          if (
-            x + imageWidth > width - paddingRight &&
-            x > paddingLeft
-          ) {
-            newLine("ltr");
-          }
-
-          context.drawImage(
-            image,
-            x,
-            y,
-            imageWidth,
-            imageHeight
-          );
-
-          x += imageWidth;
+          if (x + imgW > rightBound && x > leftBound) newLine("ltr");
+          drawOps.push({
+            type: "image",
+            image: image,
+            x: x,
+            y: y,
+            width: imgW,
+            height: imgH
+          });
+          x += imgW;
         }
 
-        lineHeight = Math.max(lineHeight, imageHeight);
-        maxY = Math.max(maxY, y + imageHeight);
+        lineHeight = Math.max(lineHeight, imgH + 8);
+        maxY = Math.max(maxY, y + lineHeight);
       }
+
+      const blockTags = new Set([
+        "div", "p", "li", "blockquote", "pre",
+        "h1", "h2", "h3", "h4", "h5", "h6"
+      ]);
 
       async function walk(node, inheritedDirection) {
         if (node.nodeType === Node.TEXT_NODE) {
-          const parentStyle =
-            getComputedStyle(node.parentElement || page);
-
-          const direction =
-            node.parentElement && node.parentElement.dir
-              ? node.parentElement.dir
-              : inheritedDirection;
-
-          drawChunk(node.nodeValue, parentStyle, direction);
+          const parentStyle = getComputedStyle(node.parentElement || page);
+          const dir = node.parentElement && (node.parentElement.dir === "rtl" || node.parentElement.dir === "ltr")
+            ? node.parentElement.dir
+            : inheritedDirection;
+          layoutTextRun(node.nodeValue, parentStyle, dir);
           return;
         }
 
         if (node.nodeType !== Node.ELEMENT_NODE) return;
-
         const element = node;
         const tag = element.tagName.toLowerCase();
-
-        const direction =
-          element.dir === "rtl" || element.dir === "ltr"
-            ? element.dir
-            : inheritedDirection;
+        const dir = element.dir === "rtl" || element.dir === "ltr" ? element.dir : inheritedDirection;
 
         if (tag === "br") {
-          newLine(direction);
+          newLine(dir);
           return;
         }
 
         if (tag === "img") {
-          await drawImage(element);
+          await layoutImageNode(element);
           return;
         }
 
-        const isBlock = [
-          "div", "p", "li", "blockquote", "pre",
-          "h1", "h2", "h3", "h4", "h5", "h6"
-        ].includes(tag);
-
-        if (
-          isBlock &&
-          x !== (
-            direction === "rtl"
-              ? width - paddingRight
-              : paddingLeft
-          )
-        ) {
-          newLine(direction);
+        const isBlock = blockTags.has(tag);
+        if (isBlock && x !== lineHome(dir)) {
+          newLine(dir);
         } else {
-          lineDirection = direction || lineDirection;
+          lineDirection = dir || lineDirection;
         }
 
         for (const child of element.childNodes) {
-          await walk(child, direction);
+          await walk(child, dir);
         }
 
         if (isBlock) {
-          newLine(direction);
+          newLine(dir);
         }
       }
 
       resetLine(lineDirection);
-
       for (const child of page.childNodes) {
         await walk(child, lineDirection);
       }
 
       const finalHeight = Math.max(
-        estimatedHeight,
-        Math.ceil(maxY + paddingBottom)
+        defaultLineHeight + exportMarginY * 2 + innerPadY * 2,
+        Math.ceil(maxY + exportMarginY + innerPadY)
+      );
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.ceil(width * scale));
+      canvas.height = Math.max(1, Math.ceil(finalHeight * scale));
+
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Could not create a canvas.");
+
+      context.save();
+      context.scale(scale, scale);
+
+      // Outer background + inner Charoite page frame with clean margins
+      context.fillStyle = "#17121f";
+      context.fillRect(0, 0, width, finalHeight);
+
+      context.fillStyle = "#211a29";
+      context.strokeStyle = "#3c2c4b";
+      context.lineWidth = 1;
+      context.fillRect(
+        exportMarginX,
+        exportMarginY,
+        Math.max(1, width - exportMarginX * 2),
+        Math.max(1, finalHeight - exportMarginY * 2)
+      );
+      context.strokeRect(
+        exportMarginX + 0.5,
+        exportMarginY + 0.5,
+        Math.max(1, width - exportMarginX * 2 - 1),
+        Math.max(1, finalHeight - exportMarginY * 2 - 1)
       );
 
-      if (finalHeight !== estimatedHeight) {
-        const resized = document.createElement("canvas");
-        resized.width = Math.ceil(width * scale);
-        resized.height = Math.ceil(finalHeight * scale);
+      context.textBaseline = "alphabetic";
 
-        const resizedContext = resized.getContext("2d");
-        if (!resizedContext) {
-          throw new Error("Could not resize the canvas.");
+      for (const op of drawOps) {
+        if (op.type === "image") {
+          context.drawImage(op.image, op.x, op.y, op.width, op.height);
+          continue;
         }
 
-        resizedContext.drawImage(canvas, 0, 0);
+        context.font = op.font;
+        context.fillStyle = op.color;
+        context.direction = op.dir;
+        context.textAlign = op.dir === "rtl" ? "right" : "left";
 
-        return {
-          canvas: resized,
-          width,
-          height: finalHeight
-        };
+        const baselineY = op.y + op.lineHeight - Math.max(2, (op.lineHeight - op.fontSize) * 0.42);
+        context.fillText(op.text, op.x, baselineY);
+
+        if (op.underline) {
+          const underlineY = baselineY + Math.max(2, op.fontSize * 0.14);
+          const strokeW = Math.max(1, op.fontSize / 15);
+          const drawX = op.dir === "rtl" ? op.x - op.width : op.x;
+          context.fillRect(drawX, underlineY, op.width, strokeW);
+        }
       }
 
-      return {
-        canvas,
-        width,
-        height: estimatedHeight
-      };
+      context.restore();
+
+      return { canvas, width, height: finalHeight };
     }
 
     async function saveBlob(blob, filename, mime) {
       if (window.showSaveFilePicker) {
         try {
           const extension = filename.split(".").pop();
-
           const handle = await window.showSaveFilePicker({
             suggestedName: filename,
             types: [{
               description: "Image file",
-              accept: {
-                [mime]: ["." + extension]
-              }
+              accept: { [mime]: ["." + extension] }
             }]
           });
-
           const writable = await handle.createWritable();
           await writable.write(blob);
           await writable.close();
           return true;
         } catch (error) {
-          if (error && error.name === "AbortError") {
-            return false;
-          }
-
-          console.error("Could not use the save dialog:", error);
+          if (error && error.name === "AbortError") return false;
         }
       }
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-
       link.href = url;
       link.download = filename;
-
       document.body.appendChild(link);
       link.click();
       link.remove();
-
-      setTimeout(function() {
-        URL.revokeObjectURL(url);
-      }, 0);
-
+      setTimeout(() => URL.revokeObjectURL(url), 0);
       return true;
     }
 
     function canvasToBlob(canvas, mime, quality) {
       return new Promise(function(resolve, reject) {
         canvas.toBlob(function(blob) {
-          if (blob) {
-            resolve(blob);
-          } else {
-            reject(new Error("Could not create the image."));
-          }
+          if (blob) resolve(blob);
+          else reject(new Error("Could not create the image."));
         }, mime, quality);
       });
     }
 
     function gifPalette332() {
       const palette = new Uint8Array(256 * 3);
-
       for (let i = 0; i < 256; i++) {
         const r = (i >> 5) & 7;
         const g = (i >> 2) & 7;
         const b = i & 3;
-
         palette[i * 3] = Math.round((r * 255) / 7);
         palette[i * 3 + 1] = Math.round((g * 255) / 7);
         palette[i * 3 + 2] = Math.round((b * 255) / 3);
       }
-
       return palette;
     }
 
     function quantizeTo332(data) {
       const indices = new Uint8Array(data.length / 4);
-
       for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-        indices[p] =
-          ((data[i] >> 5) << 5) |
-          ((data[i + 1] >> 5) << 2) |
-          (data[i + 2] >> 6);
+        indices[p] = ((data[i] >> 5) << 5) | ((data[i + 1] >> 5) << 2) | (data[i + 2] >> 6);
       }
-
       return indices;
     }
 
     function lzwEncodeGif(indices, minCodeSize) {
       const clearCode = 1 << minCodeSize;
       const endCode = clearCode + 1;
+      const maxTableSize = 4096;
       const output = [];
 
       let bitBuffer = 0;
       let bitCount = 0;
 
       function writeCode(code, size) {
-        bitBuffer |= code << bitCount;
+        bitBuffer |= (code << bitCount) >>> 0;
         bitCount += size;
 
         while (bitCount >= 8) {
-          output.push(bitBuffer & 255);
-          bitBuffer >>= 8;
+          output.push(bitBuffer & 0xff);
+          bitBuffer = bitBuffer >>> 8;
           bitCount -= 8;
         }
       }
 
-      let dictionary;
-      let nextCode;
-      let codeSize;
+      // Numeric-keyed trie avoids String.fromCharCode index collisions on values >= 256
+      let children = new Int32Array(maxTableSize * 256);
+      let nextCode = endCode + 1;
+      let codeSize = minCodeSize + 1;
 
       function resetDictionary() {
-        dictionary = new Map();
-
-        for (let i = 0; i < clearCode; i++) {
-          dictionary.set(String.fromCharCode(i), i);
-        }
-
+        children.fill(-1);
         nextCode = endCode + 1;
         codeSize = minCodeSize + 1;
       }
@@ -2342,26 +2104,23 @@ function loadCharoite(text) {
       resetDictionary();
       writeCode(clearCode, codeSize);
 
-      let phrase = String.fromCharCode(indices[0] || 0);
+      let prefix = indices.length > 0 ? indices[0] : 0;
 
       for (let i = 1; i < indices.length; i++) {
-        const char = String.fromCharCode(indices[i]);
-        const combined = phrase + char;
+        const ch = indices[i];
+        const edgeSlot = prefix * 256 + ch;
+        const found = children[edgeSlot];
 
-        if (dictionary.has(combined)) {
-          phrase = combined;
+        if (found !== -1) {
+          prefix = found;
           continue;
         }
 
-        writeCode(dictionary.get(phrase), codeSize);
+        writeCode(prefix, codeSize);
 
-        if (nextCode < 4096) {
-          dictionary.set(combined, nextCode++);
-
-          if (
-            nextCode === (1 << codeSize) &&
-            codeSize < 12
-          ) {
+        if (nextCode < maxTableSize) {
+          children[edgeSlot] = nextCode++;
+          if (nextCode > (1 << codeSize) && codeSize < 12) {
             codeSize++;
           }
         } else {
@@ -2369,45 +2128,52 @@ function loadCharoite(text) {
           resetDictionary();
         }
 
-        phrase = char;
+        prefix = ch;
       }
 
-      writeCode(dictionary.get(phrase), codeSize);
+      writeCode(prefix, codeSize);
       writeCode(endCode, codeSize);
 
-      if (bitCount > 0) {
-        output.push(bitBuffer & 255);
+      while (bitCount > 0) {
+        output.push(bitBuffer & 0xff);
+        bitBuffer = bitBuffer >>> 8;
+        bitCount -= 8;
       }
 
       return new Uint8Array(output);
     }
 
     function makeGifBlob(canvas) {
-      const width = canvas.width;
-      const height = canvas.height;
+      // Cap GIF dimensions cleanly so huge vertical documents don't produce giant/corrupt frames
+      const maxGifDim = 1800;
+      let width = canvas.width;
+      let height = canvas.height;
+      let sourceCanvas = canvas;
 
-      if (width > 65535 || height > 65535) {
-        throw new Error("The document is too large for GIF export.");
+      if (width > maxGifDim || height > maxGifDim) {
+        const ratio = Math.min(maxGifDim / width, maxGifDim / height);
+        width = Math.max(1, Math.round(width * ratio));
+        height = Math.max(1, Math.round(height * ratio));
+        const scaled = document.createElement("canvas");
+        scaled.width = width;
+        scaled.height = height;
+        const sCtx = scaled.getContext("2d");
+        if (!sCtx) throw new Error("Could not scale canvas for GIF.");
+        sCtx.drawImage(canvas, 0, 0, width, height);
+        sourceCanvas = scaled;
       }
 
-      const context = canvas.getContext("2d");
+      const context = sourceCanvas.getContext("2d");
+      if (!context) throw new Error("Could not read the canvas.");
 
-      if (!context) {
-        throw new Error("Could not read the canvas.");
-      }
-
-      const imageData =
-        context.getImageData(0, 0, width, height);
-
+      const imageData = context.getImageData(0, 0, width, height);
       const palette = gifPalette332();
       const indices = quantizeTo332(imageData.data);
       const compressed = lzwEncodeGif(indices, 8);
       const bytes = [];
 
       function writeString(value) {
-        for (let i = 0; i < value.length; i++) {
-          bytes.push(value.charCodeAt(i));
-        }
+        for (let i = 0; i < value.length; i++) bytes.push(value.charCodeAt(i));
       }
 
       function writeWord(value) {
@@ -2417,528 +2183,435 @@ function loadCharoite(text) {
       writeString("GIF89a");
       writeWord(width);
       writeWord(height);
-
       bytes.push(0xF7, 0x00, 0x00);
 
-      for (let i = 0; i < palette.length; i++) {
-        bytes.push(palette[i]);
-      }
+      for (let i = 0; i < palette.length; i++) bytes.push(palette[i]);
 
-      bytes.push(
-        0x21, 0xF9, 0x04,
-        0x00, 0x00, 0x00, 0x00, 0x00
-      );
-
+      bytes.push(0x21, 0xF9, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00);
       bytes.push(0x2C);
-
       writeWord(0);
       writeWord(0);
       writeWord(width);
       writeWord(height);
-
       bytes.push(0x00, 0x08);
 
       for (let i = 0; i < compressed.length;) {
-        const length = Math.min(
-          255,
-          compressed.length - i
-        );
-
+        const length = Math.min(255, compressed.length - i);
         bytes.push(length);
-
-        for (let j = 0; j < length; j++) {
-          bytes.push(compressed[i + j]);
-        }
-
+        for (let j = 0; j < length; j++) bytes.push(compressed[i + j]);
         i += length;
       }
 
       bytes.push(0x00, 0x3B);
-
-      return new Blob(
-        [new Uint8Array(bytes)],
-        { type: "image/gif" }
-      );
+      return new Blob([new Uint8Array(bytes)], { type: "image/gif" });
     }
 
     async function exportDocumentAsImage(format) {
-      const rendered =
-        await renderDocumentToCanvas();
-
-      const name =
-        documentName.value.trim() || "untitled";
-
-      const baseName =
-        name.replace(
-          /\.(txt|charoite|jpg|jpeg|png|gif)$/i,
-          ""
-        );
+      const rendered = await renderDocumentToCanvas();
+      const name = documentName.value.trim() || "untitled";
+      const baseName = name.replace(/[\\/:*?"<>|]/g, "_").replace(/\.(txt|charoite|jpg|jpeg|png|gif)$/i, "") || "untitled";
 
       if (format === "jpg") {
-        const blob = await canvasToBlob(
-          rendered.canvas,
-          "image/jpeg",
-          0.92
-        );
-
-        return saveBlob(
-          blob,
-          baseName + ".jpg",
-          "image/jpeg"
-        );
+        const blob = await canvasToBlob(rendered.canvas, "image/jpeg", 0.92);
+        return saveBlob(blob, baseName + ".jpg", "image/jpeg");
       }
-
       if (format === "png") {
-        const blob = await canvasToBlob(
-          rendered.canvas,
-          "image/png"
-        );
-
-        return saveBlob(
-          blob,
-          baseName + ".png",
-          "image/png"
-        );
+        const blob = await canvasToBlob(rendered.canvas, "image/png");
+        return saveBlob(blob, baseName + ".png", "image/png");
       }
-
       if (format === "gif") {
-        const blob =
-          makeGifBlob(rendered.canvas);
+        const blob = makeGifBlob(rendered.canvas);
+        return saveBlob(blob, baseName + ".gif", "image/gif");
+      }
+      throw new Error("Unsupported image export format.");
+    }
 
-        return saveBlob(
-          blob,
-          baseName + ".gif",
-          "image/gif"
-        );
+    function exportDocumentAsPdf() {
+      const printWindow = window.open("", "_blank");
+      if (!printWindow) return;
+
+      const name = documentName.value.trim() || "untitled";
+      const baseName = name.replace(/\.(txt|charoite|jpg|jpeg|png|gif|pdf)$/i, "");
+      const pageClone = page.cloneNode(true);
+      const pageStyle = window.getComputedStyle(page);
+      const rootStyle = window.getComputedStyle(document.documentElement);
+      const docFontFamily = customFontName
+        ? `"${customFontName}", ${rootStyle.getPropertyValue("--ui-font") || pageStyle.fontFamily}`
+        : (rootStyle.getPropertyValue("--ui-font") || pageStyle.fontFamily);
+      const printStyle = printWindow.document.createElement("style");
+
+      printStyle.textContent = `
+        @page { size: A4; margin: 16mm; }
+
+        html,
+        body {
+          margin: 0;
+          padding: 12px;
+          background: #17121f;
+          color: #eee5f8;
+          font-family: ${docFontFamily};
+        }
+
+        .page {
+          width: auto;
+          min-height: 0;
+          padding: 20px 24px;
+          border: 1px solid #3c2c4b;
+          border-radius: 4px;
+          box-shadow: none;
+          outline: none;
+          background: #211a29;
+          color: #eee5f8;
+          overflow-wrap: break-word;
+          white-space: pre-wrap;
+          font-family: ${docFontFamily};
+          font-size: ${pageStyle.fontSize};
+          line-height: ${pageStyle.lineHeight};
+        }
+
+        .page a,
+        .page strong,
+        .page b {
+          color: #c8a9ed;
+        }
+
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        @media (color: 0), (monochrome) {
+          html,
+          body,
+          .page,
+          .page * {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border-color: #000000 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+          }
+        }
+      `;
+
+      printWindow.document.head.appendChild(printStyle);
+
+      if (customFontName && customFontData) {
+        const embeddedFontStyle = printWindow.document.createElement("style");
+        embeddedFontStyle.id = "custom-font-style";
+        embeddedFontStyle.textContent = `
+          @font-face {
+            font-family: "${customFontName}";
+            src: url("${customFontData}");
+          }
+
+          body,
+          .page {
+            font-family: "${customFontName}", ${rootStyle.getPropertyValue("--ui-font") || pageStyle.fontFamily};
+          }
+        `;
+        printWindow.document.head.appendChild(embeddedFontStyle);
+      } else {
+        const customFontStyle = document.getElementById("custom-font-style");
+        if (customFontStyle) {
+          printWindow.document.head.appendChild(customFontStyle.cloneNode(true));
+        }
       }
 
-      throw new Error(
-        "Unsupported image export format."
-      );
+      pageClone.removeAttribute("contenteditable");
+      pageClone.style.direction = pageStyle.direction;
+      pageClone.style.fontFamily = docFontFamily;
+      printWindow.document.body.appendChild(pageClone);
+      printWindow.document.title = baseName;
+
+      Promise.all([
+        printWindow.document.fonts.ready,
+        ...Array.from(pageClone.querySelectorAll("img")).map(img => img.decode().catch(() => {}))
+      ]).then(function() {
+        printWindow.focus();
+        printWindow.print();
+      });
     }
 
     function handleImageExport(format) {
       exportDocumentAsImage(format)
         .then(function(saved) {
-          if (saved) {
-            saveState();
-          }
-
+          if (saved) saveState();
           closeMenus();
         })
-        .catch(function(error) {
-          if (error && error.name !== "AbortError") {
-            console.error(
-              "Could not export the document as " +
-              format.toUpperCase() + ":",
-              error
-            );
-          }
-
+        .catch(function() {
           closeMenus();
         });
     }
 
-    exportJpgButton.addEventListener(
-      "click",
-      function() {
-        closeMenus();
-        handleImageExport("jpg");
-      }
-    );
+    exportJpgButton.addEventListener("click", function() {
+      closeMenus();
+      handleImageExport("jpg");
+    });
 
-    exportPngButton.addEventListener(
-      "click",
-      function() {
-        closeMenus();
-        handleImageExport("png");
-      }
-    );
+    exportPngButton.addEventListener("click", function() {
+      closeMenus();
+      handleImageExport("png");
+    });
 
-    exportGifButton.addEventListener(
-      "click",
-      function() {
-        closeMenus();
-        handleImageExport("gif");
-      }
-    );;
+    exportGifButton.addEventListener("click", function() {
+      closeMenus();
+      handleImageExport("gif");
+    });
 
-    copyButton.addEventListener(
-      "click",
-      async function() {
+    exportPdfButton.addEventListener("click", function() {
+      closeMenus();
+      exportDocumentAsPdf();
+    });
 
-        const selection =
-          window.getSelection();
+    copyButton.addEventListener("click", async function() {
+      const selection = window.getSelection();
+      const selectedText = selection ? selection.toString() : "";
+      const textToCopy = selectedText || page.innerText;
 
-        const selectedText =
-          selection
-            ? selection.toString()
-            : "";
-
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+      } catch {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = textToCopy;
+        document.body.appendChild(tempArea);
+        tempArea.select();
         try {
-
-          await navigator.clipboard.writeText(
-            selectedText || page.innerText
-          );
-
-        } catch {
-
-          try {
-            document.execCommand("copy");
-          } catch {
-          }
-        }
-
-        closeMenus();
-      }
-    );
-
-
-
-    pasteButton.addEventListener(
-      "click",
-      async function() {
-        page.focus();
-
-        try {
-          const clipboard = await navigator.clipboard.read();
-          const imageType = clipboard
-            .flatMap(function(item) { return item.types; })
-            .find(function(type) { return type.startsWith("image/"); });
-
-          if (imageType) {
-            const blob = await clipboard[0].getType(imageType);
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-              const image = document.createElement("img");
-              image.src = e.target.result;
-              image.style.maxWidth = "100%";
-              image.style.height = "auto";
-              image.draggable = true;
-              document.execCommand("insertHTML", false, image.outerHTML);
-              saveState();
-            };
-
-            reader.readAsDataURL(blob);
-          } else {
-            const text = await navigator.clipboard.readText();
-            document.execCommand("insertText", false, text);
-            updateTextDirection();
-            saveState();
-          }
+          document.execCommand("copy");
         } catch {
         }
-
-        closeMenus();
+        tempArea.remove();
       }
-    );
+      closeMenus();
+    });
 
+    pasteButton.addEventListener("click", async function() {
+      page.focus();
+      try {
+        const clipboard = await navigator.clipboard.read();
+        const imageType = clipboard
+          .flatMap(item => item.types)
+          .find(type => type.startsWith("image/"));
 
-    page.addEventListener(
-      "paste",
-      function(event) {
-        const clipboard = event.clipboardData;
-
-        if (!clipboard) {
-          return;
-        }
-
-        const imageItem = Array.from(clipboard.items).find(function(item) {
-          return item.type.startsWith("image/");
-        });
-
-        if (imageItem) {
-          const file = imageItem.getAsFile();
-
-          if (!file) {
-            return;
-          }
-
-          event.preventDefault();
-
+        if (imageType) {
+          const blob = await clipboard[0].getType(imageType);
           const reader = new FileReader();
-
           reader.onload = function(e) {
             const image = document.createElement("img");
             image.src = e.target.result;
             image.style.maxWidth = "100%";
             image.style.height = "auto";
             image.draggable = true;
-
-            const selection = window.getSelection();
-
-            if (!selection || !selection.rangeCount) {
-              page.appendChild(image);
-              saveState();
-              return;
-            }
-
-            const range = selection.getRangeAt(0);
-            range.deleteContents();
-            range.insertNode(image);
-            range.setStartAfter(image);
-            range.collapse(true);
-            selection.removeAllRanges();
-            selection.addRange(range);
+            document.execCommand("insertHTML", false, image.outerHTML);
             saveState();
           };
-
-          reader.readAsDataURL(file);
-          return;
+          reader.readAsDataURL(blob);
+        } else {
+          const text = await navigator.clipboard.readText();
+          document.execCommand("insertText", false, text);
+          updateTextDirection();
+          saveState();
         }
+      } catch {
+      }
+      closeMenus();
+    });
+
+    page.addEventListener("paste", function(event) {
+      const clipboard = event.clipboardData;
+      if (!clipboard) return;
+
+      const imageItem = Array.from(clipboard.items).find(item => item.type.startsWith("image/"));
+      if (imageItem) {
+        const file = imageItem.getAsFile();
+        if (!file) return;
 
         event.preventDefault();
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const image = document.createElement("img");
+          image.src = e.target.result;
+          image.style.maxWidth = "100%";
+          image.style.height = "auto";
+          image.draggable = true;
 
-        const text = clipboard.getData("text/plain");
-
-        document.execCommand(
-          "insertText",
-          false,
-          text
-        );
-
-        updateTextDirection();
-        saveState();
-      }
-    );
-
-
-    fontButton.addEventListener(
-      "click",
-      function() {
-
-        fontInput.click();
-
-        closeMenus();
-      }
-    );
-
-
-    fontInput.addEventListener(
-      "change",
-      function(event) {
-
-        const file =
-          event.target.files[0];
-
-        if (!file) {
-          return;
-        }
-
-
-        const fontName =
-          "luni-custom-font";
-
-
-        const reader =
-          new FileReader();
-
-
-        reader.onload =
-          function(e) {
-
-            const dataUrl = e.target.result;
-
-            if (
-              typeof dataUrl !== "string" ||
-              !/^data:[^;,]+;base64,[A-Za-z0-9+/=]+$/.test(dataUrl)
-            ) {
-              return;
-            }
-
-            installCustomFont(
-              fontName,
-              dataUrl
-            );
-
+          const selection = window.getSelection();
+          if (!selection || !selection.rangeCount) {
+            page.appendChild(image);
             saveState();
-          };
+            return;
+          }
 
-
+          const range = selection.getRangeAt(0);
+          range.deleteContents();
+          range.insertNode(image);
+          range.setStartAfter(image);
+          range.collapse(true);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          saveState();
+        };
         reader.readAsDataURL(file);
-
-        fontInput.value = "";
+        return;
       }
-    );
 
+      event.preventDefault();
+      const text = clipboard.getData("text/plain");
+      document.execCommand("insertText", false, text);
+      updateTextDirection();
+      saveState();
+    });
 
+    fontButton.addEventListener("click", function() {
+      fontInput.click();
+      closeMenus();
+    });
 
-    function installCustomFont(
-      fontName,
-      fontData
-    ) {
+    fontInput.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
 
+      const fontName = "luni-custom-font";
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        if (typeof dataUrl !== "string" || !/^data:[^;,]+;base64,[A-Za-z0-9+/=]+$/.test(dataUrl)) return;
+        installCustomFont(fontName, dataUrl);
+        saveState();
+      };
+      reader.readAsDataURL(file);
+      fontInput.value = "";
+    });
+
+    function installCustomFont(fontName, fontData) {
       customFontName = fontName;
       customFontData = fontData;
 
-      const oldStyle =
-        document.getElementById(
-          "custom-font-style"
-        );
+      const oldStyle = document.getElementById("custom-font-style");
+      if (oldStyle) oldStyle.remove();
 
-      if (oldStyle) {
-        oldStyle.remove();
-      }
-
-      const style =
-        document.createElement("style");
-
-      style.id =
-        "custom-font-style";
-
+      const style = document.createElement("style");
+      style.id = "custom-font-style";
       style.textContent = `
         @font-face {
           font-family: "${fontName}";
           src: url("${fontData}");
         }
-
         .page {
-          font-family:
-            "${fontName}",
-            var(--ui-font);
+          font-family: "${fontName}", var(--ui-font);
         }
       `;
-
       document.head.appendChild(style);
     }
 
-
-
-    fontSizeInput.addEventListener(
-      "input",
-      function() {
-
-        let size =
-          Number(
-            fontSizeInput.value
-          );
-
-        if (!size) {
-          size = 16;
-        }
-
-        size =
-          Math.max(
-            6,
-            Math.min(200, size)
-          );
-
-        page.style.fontSize =
-          size + "px";
-
-        saveState();
-      }
-    );
-
-
+    fontSizeInput.addEventListener("input", function() {
+      let size = Number(fontSizeInput.value);
+      if (!size) size = 16;
+      size = Math.max(6, Math.min(200, size));
+      page.style.fontSize = size + "px";
+      saveState();
+    });
 
     function format(command) {
-
       page.focus();
-
-      document.execCommand(
-        command,
-        false,
-        null
-      );
-
+      document.execCommand(command, false, null);
       saveState();
     }
 
+    boldButton.addEventListener("click", () => {
+      format("bold");
+      closeMenus();
+    });
 
-    boldButton.addEventListener(
-      "click",
-      () => {
-        format("bold")
-        closeMenus();
+    italicButton.addEventListener("click", () => {
+      format("italic");
+      closeMenus();
+    });
+
+    underlineButton.addEventListener("click", () => {
+      format("underline");
+      closeMenus();
+    });
+
+    /* =========================================================================
+       LIVE EDITOR HOOKS FOR AUTO-UNICODE & BACKSPACE REVERT
+       ========================================================================= */
+    page.addEventListener("keydown", function(event) {
+      if (event.key === "Backspace" && lastAutoConversion) {
+        const selection = window.getSelection();
+        if (selection && selection.rangeCount && selection.isCollapsed) {
+          const range = selection.getRangeAt(0);
+          if (
+            range.startContainer === lastAutoConversion.node &&
+            range.startOffset === lastAutoConversion.endOffset
+          ) {
+            const text = lastAutoConversion.node.nodeValue || "";
+            const currentSlice = text.slice(lastAutoConversion.startOffset, lastAutoConversion.endOffset);
+            if (currentSlice === lastAutoConversion.converted) {
+              event.preventDefault();
+              lastAutoConversion.node.nodeValue =
+                text.slice(0, lastAutoConversion.startOffset) +
+                lastAutoConversion.raw +
+                text.slice(lastAutoConversion.endOffset);
+
+              const restoredOffset = lastAutoConversion.startOffset + lastAutoConversion.raw.length;
+              const newRange = document.createRange();
+              newRange.setStart(lastAutoConversion.node, restoredOffset);
+              newRange.collapse(true);
+              selection.removeAllRanges();
+              selection.addRange(newRange);
+
+              lastAutoConversion = null;
+              updateTextDirection();
+              saveState();
+              return;
+            }
+          }
+        }
+        lastAutoConversion = null;
+      } else if (
+        event.key !== "Shift" &&
+        event.key !== "Control" &&
+        event.key !== "Alt" &&
+        event.key !== "Meta"
+      ) {
+        lastAutoConversion = null;
       }
-    );
+    });
 
+    page.addEventListener("input", function(event) {
+      if (event.inputType === "insertText" || !event.inputType) {
+        tryAutoConvertBeforeCaret();
+      }
+      updateTextDirection();
+      saveState();
+    });
 
-    italicButton.addEventListener(
-      "click",
-      () => {
+    documentName.addEventListener("input", function() {
+      saveState();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const key = event.key.toLowerCase();
+
+      if (key === "b") {
+        event.preventDefault();
+        format("bold");
+      }
+      if (key === "i") {
+        event.preventDefault();
         format("italic");
-        closeMenus();
       }
-    );
-
-
-    underlineButton.addEventListener(
-      "click",
-      () => {
+      if (key === "u") {
+        event.preventDefault();
         format("underline");
-        closeMenus();
       }
-    );
-
-
-
-    page.addEventListener(
-      "input",
-      function() {
-        updateTextDirection();
-        saveState();
+      if (key === "s") {
+        event.preventDefault();
+        saveButton.click();
       }
-    );
-
-
-    documentName.addEventListener(
-      "input",
-      function() {
-        saveState();
-      }
-    );
-
-
-
-    document.addEventListener(
-      "keydown",
-      function(event) {
-
-        if (
-          !(event.ctrlKey || event.metaKey)
-        ) {
-          return;
-        }
-
-        const key =
-          event.key.toLowerCase();
-
-
-        if (key === "b") {
-
-          event.preventDefault();
-
-          format("bold");
-        }
-
-
-        if (key === "i") {
-
-          event.preventDefault();
-
-          format("italic");
-        }
-
-
-        if (key === "u") {
-
-          event.preventDefault();
-
-          format("underline");
-        }
-
-
-        if (key === "s") {
-
-          event.preventDefault();
-
-          saveButton.click();
-        }
-      }
-    );
+    });
 
     document.addEventListener("keydown", function(event) {
       const key = event.key.toLowerCase();
@@ -2957,10 +2630,7 @@ function loadCharoite(text) {
           "home", "end", "pageup", "pagedown", "backspace", "delete"
         ];
 
-        if (allowedKeys.includes(key)) {
-          return;
-        }
-
+        if (allowedKeys.includes(key)) return;
         event.preventDefault();
       }
     }, true);
@@ -2970,7 +2640,6 @@ function loadCharoite(text) {
     }, true);
 
     document.addEventListener("mousedown", function(event) {
-
       if (event.button === 2 || event.button === 1) {
         event.preventDefault();
 
@@ -2995,8 +2664,12 @@ function loadCharoite(text) {
       }
     }, true);
 
-    loadState();
+    async function init() {
+      await loadUiSettings();
+      await loadState();
+    }
 
+    init();
   </script>
 
 </body>

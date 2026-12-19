@@ -1,6 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -82,7 +81,6 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Top Bar */
     .topbar {
       height: 48px;
       min-height: 48px;
@@ -246,7 +244,6 @@
       box-shadow: 0 0 0 2px rgba(157, 122, 199, 0.12);
     }
 
-    /* Quick Symbol Palette Strip */
     .symbol-bar {
       background: #1d1527;
       border-bottom: 1px solid #3c2b4c;
@@ -330,7 +327,6 @@
       background: #3b2b4d;
     }
 
-    /* Workspace & Full-Screen Page */
     .workspace {
       flex: 1;
       overflow: auto;
@@ -372,6 +368,179 @@
       pointer-events: none;
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 18, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #21172c;
+      border: 1px solid #49345d;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--purple-light);
+    }
+
+    .modal-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #17121f;
+      border: 1px solid #4a365b;
+      border-radius: 999px;
+      transition: 0.18s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      top: 3px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: 0.18s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: #4e3470;
+      border-color: var(--purple);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+      background: var(--purple-light);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .password-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .modal-input {
+      flex: 1;
+      width: 100%;
+      background: #17121f;
+      border: 1px solid #4a365b;
+      border-radius: 7px;
+      color: var(--text);
+      padding: 8px 10px;
+      outline: none;
+      font-family: var(--ui-font);
+      font-size: 14px;
+    }
+
+    .modal-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(157, 122, 199, 0.14);
+    }
+
+    .modal-input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost,
+    .btn-primary {
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: var(--ui-font);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #4a365b;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bar-light);
+      color: var(--purple-light);
+    }
+
+    .btn-primary {
+      background: #6d4b96;
+      border: 1px solid var(--purple);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #7f5aab;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     @media (max-width: 700px) {
       .workspace {
         padding: 12px;
@@ -392,7 +561,6 @@
 <body>
 
   <div class="topbar">
-    <!-- File Menu -->
     <div class="menu">
       <button class="menu-button" id="fileButton">file</button>
 
@@ -400,6 +568,7 @@
         <button id="newButton">new</button>
         <button id="loadButton">load</button>
         <button id="saveButton">save</button>
+        <button id="encryptButton" class="active-item">encrypt</button>
 
         <div class="separator"></div>
 
@@ -426,7 +595,6 @@
       </div>
     </div>
 
-    <!-- Edit Menu -->
     <div class="menu">
       <button class="menu-button" id="editButton">edit</button>
 
@@ -446,7 +614,6 @@
       </div>
     </div>
 
-    <!-- Symbols Menu -->
     <div class="menu">
       <button class="menu-button" id="symbolsButton">symbols</button>
 
@@ -456,26 +623,13 @@
       </div>
     </div>
 
-    <!-- Hidden File Inputs -->
-    <input id="loadInput" type="file" accept=".charoite,application/x-charoite" hidden>
-    <input id="importInput" type="file" accept=".txt,text/plain" hidden>
-    <input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+    <input id="loadInput" type="file" accept=".charoite,application/x-charoite" hidden="">
+    <input id="importInput" type="file" accept=".txt,text/plain" hidden="">
+    <input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden="">
 
-    <!-- Document Name -->
-    <input
-      id="documentName"
-      class="document-name"
-      type="text"
-      value="untitled"
-      spellcheck="false"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      aria-label="document name"
-    >
+    <input id="documentName" class="document-name" type="text" value="untitled" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="document name">
   </div>
 
-  <!-- Collapsible Quick Unicode Symbol & Ion Palette -->
   <div class="symbol-bar" id="symbolBar">
     <div class="symbol-tabs" id="symbolTabs">
       <button class="symbol-tab active" data-cat="subSup">sub / sup</button>
@@ -484,25 +638,56 @@
       <button class="symbol-tab" data-cat="sets">sets / logic</button>
       <button class="symbol-tab" data-cat="greek">greek</button>
     </div>
-    <div class="symbol-strip" id="symbolStrip"></div>
+    <div class="symbol-strip" id="symbolStrip"><button type="button" class="sym-btn" title="Insert ₀">₀</button><button type="button" class="sym-btn" title="Insert ₁">₁</button><button type="button" class="sym-btn" title="Insert ₂">₂</button><button type="button" class="sym-btn" title="Insert ₃">₃</button><button type="button" class="sym-btn" title="Insert ₄">₄</button><button type="button" class="sym-btn" title="Insert ₅">₅</button><button type="button" class="sym-btn" title="Insert ₆">₆</button><button type="button" class="sym-btn" title="Insert ₇">₇</button><button type="button" class="sym-btn" title="Insert ₈">₈</button><button type="button" class="sym-btn" title="Insert ₉">₉</button><button type="button" class="sym-btn" title="Insert ₊">₊</button><button type="button" class="sym-btn" title="Insert ₋">₋</button><button type="button" class="sym-btn" title="Insert ₌">₌</button><button type="button" class="sym-btn" title="Insert ₍">₍</button><button type="button" class="sym-btn" title="Insert ₎">₎</button><button type="button" class="sym-btn" title="Insert ₙ">ₙ</button><button type="button" class="sym-btn" title="Insert ᵢ">ᵢ</button><button type="button" class="sym-btn" title="Insert ₓ">ₓ</button><button type="button" class="sym-btn" title="Insert ⁰">⁰</button><button type="button" class="sym-btn" title="Insert ¹">¹</button><button type="button" class="sym-btn" title="Insert ²">²</button><button type="button" class="sym-btn" title="Insert ³">³</button><button type="button" class="sym-btn" title="Insert ⁴">⁴</button><button type="button" class="sym-btn" title="Insert ⁵">⁵</button><button type="button" class="sym-btn" title="Insert ⁶">⁶</button><button type="button" class="sym-btn" title="Insert ⁷">⁷</button><button type="button" class="sym-btn" title="Insert ⁸">⁸</button><button type="button" class="sym-btn" title="Insert ⁹">⁹</button><button type="button" class="sym-btn" title="Insert ⁺">⁺</button><button type="button" class="sym-btn" title="Insert ⁻">⁻</button><button type="button" class="sym-btn" title="Insert ⁼">⁼</button><button type="button" class="sym-btn" title="Insert ⁽">⁽</button><button type="button" class="sym-btn" title="Insert ⁾">⁾</button><button type="button" class="sym-btn" title="Insert ⁿ">ⁿ</button><button type="button" class="sym-btn" title="Insert ⁱ">ⁱ</button><button type="button" class="sym-btn" title="Insert ˣ">ˣ</button></div>
   </div>
 
   <main class="workspace">
-    <div
-      id="page"
-      class="page"
-      contenteditable="true"
-      spellcheck="false"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      data-gramm="false"
-      data-gramm_editor="false"
-      data-enable-grammarly="false"
-      dir="ltr"
-      style="font-size: 16px;"
-    ></div>
+    <div id="page" class="page" contenteditable="true" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" dir="ltr" style="font-size: 16px;">this is not <b>gibberish</b></div>
   </main>
+
+  <div class="modal-backdrop" id="encryptModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="encryptModalTitle">
+      <h2 class="modal-title" id="encryptModalTitle">encrypt</h2>
+
+      <label class="toggle-row" for="encryptToggle">
+        <span>encrypt on save</span>
+        <span class="switch">
+          <input id="encryptToggle" type="checkbox">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <div class="field-group">
+        <div class="password-row">
+          <input id="encryptPasswordInput" class="modal-input" type="text" placeholder="enter password" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn-ghost" id="toggleEncryptPwVis">hide</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="encryptCancelButton">cancel</button>
+        <button type="button" class="btn-ghost" id="encryptSaveButton">save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="decryptModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="decryptModalTitle">
+      <h2 class="modal-title" id="decryptModalTitle">decrypt</h2>
+
+      <div class="field-group">
+        <div class="password-row">
+          <input id="decryptPasswordInput" class="modal-input" type="password" placeholder="enter password" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn-ghost" id="toggleDecryptPwVis">show</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="decryptCancelButton">cancel</button>
+        <button type="button" class="btn-ghost" id="decryptConfirmButton">decrypt</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const DB_NAME = "charoite-db";
@@ -529,6 +714,7 @@
     const newButton = document.getElementById("newButton");
     const loadButton = document.getElementById("loadButton");
     const saveButton = document.getElementById("saveButton");
+    const encryptButton = document.getElementById("encryptButton");
     const importButton = document.getElementById("importButton");
     const exportTxtButton = document.getElementById("exportTxtButton");
     const exportJpgButton = document.getElementById("exportJpgButton");
@@ -549,6 +735,19 @@
     const underlineButton = document.getElementById("underlineButton");
     const documentName = document.getElementById("documentName");
 
+    const encryptModal = document.getElementById("encryptModal");
+    const encryptToggle = document.getElementById("encryptToggle");
+    const encryptPasswordInput = document.getElementById("encryptPasswordInput");
+    const toggleEncryptPwVis = document.getElementById("toggleEncryptPwVis");
+    const encryptCancelButton = document.getElementById("encryptCancelButton");
+    const encryptSaveButton = document.getElementById("encryptSaveButton");
+
+    const decryptModal = document.getElementById("decryptModal");
+    const decryptPasswordInput = document.getElementById("decryptPasswordInput");
+    const toggleDecryptPwVis = document.getElementById("toggleDecryptPwVis");
+    const decryptCancelButton = document.getElementById("decryptCancelButton");
+    const decryptConfirmButton = document.getElementById("decryptConfirmButton");
+
     let customFontName = null;
     let customFontData = null;
     let autoUnicodeEnabled = false;
@@ -556,9 +755,190 @@
     let activeSymbolCategory = "subSup";
     let lastAutoConversion = null;
 
-    /* =========================================================================
-       INDEXEDDB PERSISTENCE HELPERS (ZERO LOCALSTORAGE)
-       ========================================================================= */
+    let encryptEnabled = false;
+    let encryptPassword = "";
+    let pendingDecryptData = null;
+
+    async function deriveKey(unicodePassword) {
+      const encoder = new TextEncoder();
+      const passwordBytes = encoder.encode(unicodePassword);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", passwordBytes);
+
+      return crypto.subtle.importKey(
+        "raw",
+        hashBuffer,
+        { name: "AES-CTR" },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptCharoiteBytes(fullFileText, unicodePassword) {
+      const key = await deriveKey(unicodePassword);
+      const encoder = new TextEncoder();
+      const dataBytes = encoder.encode(fullFileText);
+
+      const iv = crypto.getRandomValues(new Uint8Array(16));
+
+      const encryptedBuffer = await crypto.subtle.encrypt(
+        { name: "AES-CTR", counter: iv, length: 64 },
+        key,
+        dataBytes
+      );
+
+      const combined = new Uint8Array(iv.length + encryptedBuffer.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(encryptedBuffer), iv.length);
+      return combined;
+    }
+
+    async function decryptCharoiteBytes(encryptedBytes, unicodePassword) {
+      const key = await deriveKey(unicodePassword);
+      if (encryptedBytes.length < 16) {
+        return new TextDecoder("utf-8", { fatal: false }).decode(encryptedBytes);
+      }
+
+      const iv = encryptedBytes.slice(0, 16);
+      const ciphertext = encryptedBytes.slice(16);
+
+      const decryptedBuffer = await crypto.subtle.decrypt(
+        { name: "AES-CTR", counter: iv, length: 64 },
+        key,
+        ciphertext
+      );
+
+      return new TextDecoder("utf-8", { fatal: false }).decode(decryptedBuffer);
+    }
+
+    function updateEncryptMenuUI() {
+      encryptButton.classList.toggle("active-item", encryptEnabled);
+    }
+
+    function openEncryptModal() {
+      encryptToggle.checked = encryptEnabled;
+      encryptPasswordInput.value = encryptPassword;
+      encryptPasswordInput.type = "password";
+      toggleEncryptPwVis.textContent = "show";
+      encryptPasswordInput.disabled = !encryptToggle.checked;
+      encryptModal.classList.add("show");
+      encryptModal.setAttribute("aria-hidden", "false");
+      if (encryptToggle.checked) {
+        setTimeout(() => encryptPasswordInput.focus(), 0);
+      }
+    }
+
+    function closeEncryptModal() {
+      encryptModal.classList.remove("show");
+      encryptModal.setAttribute("aria-hidden", "true");
+    }
+
+    encryptButton.addEventListener("click", function() {
+      closeMenus();
+      openEncryptModal();
+    });
+
+    encryptToggle.addEventListener("change", function() {
+      encryptPasswordInput.disabled = !encryptToggle.checked;
+      if (encryptToggle.checked) {
+        encryptPasswordInput.focus();
+      }
+    });
+
+    toggleEncryptPwVis.addEventListener("click", function() {
+      const isHidden = encryptPasswordInput.type === "password";
+      encryptPasswordInput.type = isHidden ? "text" : "password";
+      toggleEncryptPwVis.textContent = isHidden ? "hide" : "show";
+    });
+
+    encryptCancelButton.addEventListener("click", function() {
+      closeEncryptModal();
+      page.focus();
+    });
+
+    encryptSaveButton.addEventListener("click", function() {
+      encryptEnabled = encryptToggle.checked;
+      encryptPassword = encryptPasswordInput.value;
+      updateEncryptMenuUI();
+      saveState();
+      closeEncryptModal();
+      page.focus();
+    });
+
+    encryptModal.addEventListener("click", function(event) {
+      if (event.target === encryptModal) {
+        closeEncryptModal();
+        page.focus();
+      }
+    });
+
+    encryptPasswordInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        encryptSaveButton.click();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeEncryptModal();
+        page.focus();
+      }
+    });
+
+    function openDecryptModal(bytes, filename) {
+      pendingDecryptData = { bytes, filename };
+      decryptPasswordInput.value = "";
+      decryptPasswordInput.type = "password";
+      toggleDecryptPwVis.textContent = "show";
+      decryptModal.classList.add("show");
+      decryptModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => decryptPasswordInput.focus(), 0);
+    }
+
+    function closeDecryptModal() {
+      decryptModal.classList.remove("show");
+      decryptModal.setAttribute("aria-hidden", "true");
+      pendingDecryptData = null;
+    }
+
+    toggleDecryptPwVis.addEventListener("click", function() {
+      const isHidden = decryptPasswordInput.type === "password";
+      decryptPasswordInput.type = isHidden ? "text" : "password";
+      toggleDecryptPwVis.textContent = isHidden ? "hide" : "show";
+    });
+
+    decryptCancelButton.addEventListener("click", function() {
+      closeDecryptModal();
+      page.focus();
+    });
+
+    decryptConfirmButton.addEventListener("click", async function() {
+      if (!pendingDecryptData) return;
+      const { bytes, filename } = pendingDecryptData;
+      const pw = decryptPasswordInput.value;
+      closeDecryptModal();
+
+      const decoded = await decryptCharoiteBytes(bytes, pw);
+      loadCharoite(decoded, filename);
+      saveState();
+      page.focus();
+    });
+
+    decryptModal.addEventListener("click", function(event) {
+      if (event.target === decryptModal) {
+        closeDecryptModal();
+        page.focus();
+      }
+    });
+
+    decryptPasswordInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        decryptConfirmButton.click();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeDecryptModal();
+        page.focus();
+      }
+    });
+
     let dbPromise = null;
 
     function openCharoiteDb() {
@@ -627,9 +1007,6 @@
       }
     }
 
-    /* =========================================================================
-       UNICODE SYMBOL PALETTE DATA
-       ========================================================================= */
     const SYMBOL_CATEGORIES = {
       subSup: [
         "₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉", "₊", "₋", "₌", "₍", "₎", "ₙ", "ᵢ", "ₓ",
@@ -789,7 +1166,6 @@
       const before = container.nodeValue.slice(0, offset);
       if (!before) return false;
 
-      // 1. Grouped superscripts: ^(2n+1) or ^{2n+1}
       const groupSupMatch = before.match(/\^[\(\{]([^\)\}\n]+)[\)\}]$/);
       if (groupSupMatch) {
         const converted = convertStringWithMap(groupSupMatch[1], SUPERSCRIPT_MAP);
@@ -798,7 +1174,6 @@
         }
       }
 
-      // 2. Grouped subscripts: _(12) or _{n+1}
       const groupSubMatch = before.match(/_[\(\{]([^\)\}\n]+)[\)\}]$/);
       if (groupSubMatch) {
         const converted = convertStringWithMap(groupSubMatch[1], SUBSCRIPT_MAP);
@@ -807,7 +1182,6 @@
         }
       }
 
-      // 3. Ion charge after chemical formula or subscript: SO4^2-, Fe^3+, OH^-, Ca^2+
       const ionMatch = before.match(/([A-Za-z₀-₉\)\]\}])\^([0-9]*[+-]|[+-])$/);
       if (ionMatch) {
         const converted = convertStringWithMap(ionMatch[2], SUPERSCRIPT_MAP);
@@ -816,7 +1190,6 @@
         }
       }
 
-      // 4. Single-token superscript: x^2, 10^-5, e^x, x^n
       const singleSupMatch = before.match(/\^([0-9a-zA-Z+-])$/);
       if (singleSupMatch) {
         const converted = SUPERSCRIPT_MAP[singleSupMatch[1]];
@@ -825,7 +1198,6 @@
         }
       }
 
-      // 5. Single-token subscript: x_1, a_n, v_0
       const singleSubMatch = before.match(/_([0-9a-ehijklmnoprstuvx+-])$/);
       if (singleSubMatch) {
         const converted = SUBSCRIPT_MAP[singleSubMatch[1]];
@@ -834,7 +1206,6 @@
         }
       }
 
-      // 6. Direct symbol & fraction ligatures (->, <=>, !=, 1/2, etc.)
       for (const [trigger, symbol] of DIRECT_TRIGGERS) {
         if (before.endsWith(trigger)) {
           if (trigger === "1/2" || trigger === "1/3" || trigger === "2/3" ||
@@ -848,7 +1219,6 @@
         }
       }
 
-      // 7. Chemical formula auto-subscripts (H2O -> H₂O, Ca(OH)2 -> Ca(OH)₂, C3H8 -> C₃H₈)
       const chemDigitMatch = before.match(/([A-Za-z\)\]\}])([0-9])$/);
       if (chemDigitMatch) {
         const prevChar = chemDigitMatch[1];
@@ -867,7 +1237,6 @@
         }
       }
 
-      // 8. Continuation of chemical subscript digits (e.g. C12 -> C₁2 -> C₁₂)
       const chemContMatch = before.match(/([₀-₉])([0-9])$/);
       if (chemContMatch) {
         const subDigit = SUBSCRIPT_MAP[chemContMatch[2]];
@@ -876,7 +1245,6 @@
         }
       }
 
-      // 9. Continuation of superscript charges/digits (e.g. SO₄²- -> SO₄²⁻)
       const supContMatch = before.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹])([+-])$/);
       if (supContMatch) {
         const supSign = SUPERSCRIPT_MAP[supContMatch[2]];
@@ -974,16 +1342,15 @@
       page.focus();
     });
 
-    /* =========================================================================
-       EXISTING CHAROITE STATE, FILE I/O, FORMATTING & EXPORTS
-       ========================================================================= */
     async function saveState() {
       const state = {
         content: page.innerHTML,
         name: documentName.value,
         fontSize: page.style.fontSize || "16px",
         customFontName: customFontName,
-        customFontData: customFontData
+        customFontData: customFontData,
+        encryptEnabled: encryptEnabled,
+        encryptPassword: encryptPassword
       };
 
       await dbSet(DOC_STATE_KEY, state);
@@ -999,6 +1366,9 @@
       documentName.value = state.name || "untitled";
       page.style.fontSize = state.fontSize || "16px";
       fontSizeInput.value = parseInt(state.fontSize || "16", 10);
+      encryptEnabled = Boolean(state.encryptEnabled);
+      encryptPassword = typeof state.encryptPassword === "string" ? state.encryptPassword : "";
+      updateEncryptMenuUI();
 
       updateTextDirection();
 
@@ -1065,6 +1435,9 @@
       customFontName = null;
       customFontData = null;
       lastAutoConversion = null;
+      encryptEnabled = false;
+      encryptPassword = "";
+      updateEncryptMenuUI();
 
       const oldStyle = document.getElementById("custom-font-style");
       if (oldStyle) {
@@ -1309,6 +1682,50 @@
     function updateTextDirection() {
       const direction = getStrongTextDirection(page.innerText);
       page.dir = direction || "ltr";
+    }
+
+    async function saveBinaryFile(bytes, filename) {
+      const blob = new Blob([bytes], { type: "application/octet-stream" });
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [
+              {
+                description: "Encrypted Charoite file",
+                accept: { "application/x-charoite": [".charoite"] }
+              }
+            ]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          return true;
+        } catch (error) {
+          if (error && error.name === "AbortError") return false;
+        }
+      }
+
+      try {
+        const file = new File([blob], filename, { type: "application/octet-stream" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
+          return true;
+        }
+      } catch (error) {
+        if (error && error.name === "AbortError") return false;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      return true;
     }
 
     async function saveTextFile(text, filename) {
@@ -1607,24 +2024,39 @@
 
       const reader = new FileReader();
       reader.onload = function(e) {
-        loadCharoite(e.target.result, file.name);
-        saveState();
-        page.focus();
+        const bytes = new Uint8Array(e.target.result);
+        const asText = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+        const firstLine = asText.split(/\r?\n/, 1)[0] || "";
+        const attrs = parseCharoiteHeader(firstLine);
+
+        // Plaintext .charoite file loads directly; binary/encrypted prompts for blind decryption
+        if (attrs && attrs.file === "charoite") {
+          loadCharoite(asText, file.name);
+          saveState();
+          page.focus();
+        } else {
+          openDecryptModal(bytes, file.name);
+        }
       };
-      reader.readAsText(file);
+      reader.readAsArrayBuffer(file);
       loadInput.value = "";
     });
 
-    saveButton.addEventListener("click", function() {
+    saveButton.addEventListener("click", async function() {
+      closeMenus();
       const text = makeCharoiteFile();
       const name = documentName.value.trim() || "untitled";
       const safeFileBase = name.replace(/[\\/:*?"<>|]/g, "_").replace(/\.(txt|charoite)$/i, "") || "untitled";
       const filename = safeFileBase + ".charoite";
 
-      saveTextFile(text, filename).then(function(saved) {
-        if (saved) saveState();
-      });
-      closeMenus();
+      let saved = false;
+      if (encryptEnabled) {
+        const encryptedBytes = await encryptCharoiteBytes(text, encryptPassword);
+        saved = await saveBinaryFile(encryptedBytes, filename);
+      } else {
+        saved = await saveTextFile(text, filename);
+      }
+      if (saved) saveState();
     });
 
     importButton.addEventListener("click", function() {
@@ -1691,8 +2123,6 @@
         }
       }
 
-      // Measure layout first in a dedicated offscreen flow so long lines, complex scripts (like Thai),
-      // formulas, line breaks, and images never clip against the edges or overestimate blank height.
       const measureCanvas = document.createElement("canvas");
       const mCtx = measureCanvas.getContext("2d");
       if (!mCtx) throw new Error("Could not create a canvas.");
@@ -1761,7 +2191,6 @@
 
         mCtx.font = fontStr;
 
-        // Split into words and whitespace while keeping non-breaking / grouped tokens intact
         const tokens = normalized.split(/(\s+)/);
         for (const rawToken of tokens) {
           if (!rawToken) continue;
@@ -1960,7 +2389,6 @@
       context.save();
       context.scale(scale, scale);
 
-      // Outer background + inner Charoite page frame with clean margins
       context.fillStyle = "#17121f";
       context.fillRect(0, 0, width, finalHeight);
 
@@ -2090,7 +2518,6 @@
         }
       }
 
-      // Numeric-keyed trie avoids String.fromCharCode index collisions on values >= 256
       let children = new Int32Array(maxTableSize * 256);
       let nextCode = endCode + 1;
       let codeSize = minCodeSize + 1;
@@ -2144,7 +2571,6 @@
     }
 
     function makeGifBlob(canvas) {
-      // Cap GIF dimensions cleanly so huge vertical documents don't produce giant/corrupt frames
       const maxGifDim = 1800;
       let width = canvas.width;
       let height = canvas.height;
@@ -2515,8 +2941,29 @@
     function format(command) {
       page.focus();
       document.execCommand(command, false, null);
+      updateFormattingUI();
       saveState();
     }
+
+    function updateFormattingUI() {
+      boldButton.classList.toggle("active-item", document.queryCommandState("bold"));
+      italicButton.classList.toggle("active-item", document.queryCommandState("italic"));
+      underlineButton.classList.toggle("active-item", document.queryCommandState("underline"));
+    }
+
+    document.addEventListener("selectionchange", function() {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) return;
+      if (page.contains(selection.anchorNode) || page.contains(selection.focusNode)) {
+        updateFormattingUI();
+      }
+    });
+
+    [boldButton, italicButton, underlineButton].forEach(function(btn) {
+      btn.addEventListener("mousedown", function(event) {
+        event.preventDefault();
+      });
+    });
 
     boldButton.addEventListener("click", () => {
       format("bold");
@@ -2533,9 +2980,6 @@
       closeMenus();
     });
 
-    /* =========================================================================
-       LIVE EDITOR HOOKS FOR AUTO-UNICODE & BACKSPACE REVERT
-       ========================================================================= */
     page.addEventListener("keydown", function(event) {
       if (event.key === "Backspace" && lastAutoConversion) {
         const selection = window.getSelection();
@@ -2672,5 +3116,5 @@
     init();
   </script>
 
-</body>
-</html>
+
+</body></html>

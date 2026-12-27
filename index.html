@@ -347,15 +347,19 @@
       box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(157, 122, 199, 0.25);
     }
 
+    .page div, .page li, .page h1, .page h2, .page blockquote {
+      text-align: start;
+    }
     .page h1 { font-size: 1.75em; margin: 0.5em 0 0.25em; color: var(--purple-light); line-height: 1.25; }
     .page h2 { font-size: 1.35em; margin: 0.5em 0 0.25em; color: var(--purple-light); line-height: 1.3; }
     .page blockquote {
       margin: 0.5em 0;
       padding: 6px 14px;
-      border-left: 3px solid var(--purple);
+      border-inline-start: 3px solid var(--purple);
       background: rgba(157, 122, 199, 0.08);
       color: #ddd0f0;
-      border-radius: 0 6px 6px 0;
+      border-start-end-radius: 6px;
+      border-end-end-radius: 6px;
     }
     .page code {
       font-family: var(--mono-font);
@@ -366,7 +370,7 @@
       border-radius: 4px;
       color: #e4c9ff;
     }
-    .page ul { margin: 0.35em 0; padding-left: 1.4em; }
+    .page ul, .page ol { margin: 0.35em 0; padding-inline-start: 1.4em; }
     .page s, .page strike { opacity: 0.78; }
 
     mjx-assistive-mml {
@@ -1167,7 +1171,6 @@ mjx-math > mjx-mtd {
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-ghost" id="encryptCancelButton">cancel</button>
         <button type="button" class="btn-ghost" id="encryptSaveButton">save</button>
       </div>
     </div>
@@ -1184,7 +1187,6 @@ mjx-math > mjx-mtd {
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-ghost" id="decryptCancelButton">cancel</button>
         <button type="button" class="btn-ghost" id="decryptConfirmButton">decrypt</button>
       </div>
     </div>
@@ -1207,7 +1209,6 @@ mjx-math > mjx-mtd {
       <h2 class="modal-title">are you sure-?</h2>
       <div class="modal-actions">
         <button type="button" class="btn-danger" id="confirmNewAcceptBtn">yes</button>
-        <button type="button" class="btn-ghost" id="confirmNewCancelBtn">cancel</button>
       </div>
     </div>
   </div>
@@ -1284,7 +1285,6 @@ mjx-math > mjx-mtd {
       <div class="latex-preview-box" id="latexPreview"><mjx-container class="MathJax" jax="SVG" overflow="overflow" tabindex="0" data-semantic-locale="en" data-semantic-domain="clearspeak" data-semantic-style="default" data-semantic-domain2style="mathspeak:default,clearspeak:default" data-semantic-collapsible="collapsible" data-semantic-expandable="expandable" data-semantic-level="Level" data-semantic-speech-none="t e s t" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt; &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;s&lt;/say-as&gt; &lt;mark name=&quot;3&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt;" data-speech-attached="true" data-semantic-braille="⠞⠑⠎⠞" data-braille-attached="true" has-speech="true"><svg xmlns="http://www.w3.org/2000/svg" width="3.749ex" height="1.441ex" role="img" focusable="false" viewBox="0 -626 1657 637" style="vertical-align: -0.025ex;" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="test" data-semantic-type="infixop" data-semantic-role="implicit" data-semantic-annotation="clearspeak:unit;depth:1" data-semantic-id="7" data-semantic-children="0,1,2,3" data-semantic-content="4,5,6" data-semantic-attributes="latex:test" data-speech-node="true" data-semantic-speech-none="t e s t" data-semantic-summary-none="product with 4 factors" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt; &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;s&lt;/say-as&gt; &lt;mark name=&quot;3&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt;" data-semantic-summary="&lt;mark name=&quot;7&quot;/&gt; product with 4 factors" data-semantic-braille="⠞⠑⠎⠞"><g data-mml-node="mi" data-latex="t" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="0" data-semantic-parent="7" data-semantic-attributes="latex:t" data-speech-node="true" data-semantic-speech-none="t" data-semantic-summary-none="identifier" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt;" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-braille="⠞"><path data-c="1D461" d="M330 419C330 428 320 433 299 433L218 433C244 537 257 591 257 595C257 616 246 626 225 626C202 626 188 613 182 587L145 433L56 433C34 433 23 432 23 411C23 400 33 395 54 395L135 395C86 200 62 97 62 84C62 28 100-11 156-11C194-11 227 6 256 41C280 70 297 98 308 125C312 136 314 142 314 145C314 154 309 159 299 159C291 159 285 154 281 143C247 60 206 19 157 19C140 19 131 33 131 60C131 75 133 91 137 107L208 395L297 395C323 395 330 397 330 419Z"></path></g><g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="multiplication" data-semantic-annotation="depth:2" data-semantic-id="4" data-semantic-parent="7" data-semantic-added="true" data-semantic-operator="infixop,⁢" transform="translate(361,0)" data-speech-node="true" data-semantic-braille="⠈⠡"><path data-c="2062" d=""></path></g><g data-mml-node="mi" data-latex="e" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-id="1" data-semantic-parent="7" data-semantic-attributes="latex:e" transform="translate(361,0)" data-speech-node="true" data-semantic-speech-none="e" data-semantic-summary-none="identifier" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt;" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-braille="⠑"><path data-c="1D452" d="M124 129C124 153 129 186 139 227L188 227C253 227 303 235 339 250C372 264 394 284 405 309C412 326 415 342 415 355C415 410 363 442 307 442C268 442 229 432 190 412C113 372 46 281 46 171C46 69 105-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 124 72 124 129M375 355C375 289 311 256 182 256L147 256C166 322 194 366 232 387C262 404 287 413 307 413C343 413 375 391 375 355Z"></path></g><g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="multiplication" data-semantic-annotation="depth:2" data-semantic-id="5" data-semantic-parent="7" data-semantic-added="true" data-semantic-operator="infixop,⁢" transform="translate(827,0)" data-speech-node="true" data-semantic-braille="⠈⠡"><path data-c="2062" d=""></path></g><g data-mml-node="mi" data-latex="s" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-id="2" data-semantic-parent="7" data-semantic-attributes="latex:s" transform="translate(827,0)" data-speech-node="true" data-semantic-speech-none="s" data-semantic-summary-none="identifier" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;s&lt;/say-as&gt;" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; identifier" data-semantic-braille="⠎"><path data-c="1D460" d="M420 354C420 411 362 442 300 442C237 442 192 423 165 385C142 352 130 322 130 295C130 242 165 208 234 193C263 188 285 181 302 173C323 164 333 147 333 123C333 105 325 85 308 62C287 33 250 18 197 18C143 18 108 33 92 62C124 61 151 87 151 119C151 144 138 157 111 157C75 157 52 124 52 88C52 22 124-11 196-11C271-11 325 11 357 56C384 93 397 126 397 156C397 199 376 231 335 252C304 263 280 270 265 273C230 282 194 285 194 328C194 381 244 413 300 413C342 413 369 400 382 375C360 371 337 352 337 327C337 306 348 295 371 295C402 295 420 323 420 354Z"></path></g><g data-mml-node="mo" data-semantic-type="operator" data-semantic-role="multiplication" data-semantic-annotation="depth:2" data-semantic-id="6" data-semantic-parent="7" data-semantic-added="true" data-semantic-operator="infixop,⁢" transform="translate(1296,0)" data-speech-node="true" data-semantic-braille="⠈⠡"><path data-c="2062" d=""></path></g><g data-mml-node="mi" data-latex="t" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-id="3" data-semantic-parent="7" data-semantic-attributes="latex:t" transform="translate(1296,0)" data-speech-node="true" data-semantic-speech-none="t" data-semantic-summary-none="identifier" data-semantic-speech="&lt;mark name=&quot;3&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;t&lt;/say-as&gt;" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; identifier" data-semantic-braille="⠞"><path data-c="1D461" d="M330 419C330 428 320 433 299 433L218 433C244 537 257 591 257 595C257 616 246 626 225 626C202 626 188 613 182 587L145 433L56 433C34 433 23 432 23 411C23 400 33 395 54 395L135 395C86 200 62 97 62 84C62 28 100-11 156-11C194-11 227 6 256 41C280 70 297 98 308 125C312 136 314 142 314 145C314 154 309 159 299 159C291 159 285 154 281 143C247 60 206 19 157 19C140 19 131 33 131 60C131 75 133 91 137 107L208 395L297 395C323 395 330 397 330 419Z"></path></g></g></g></svg><mjx-speech aria-label="t e s t, math" role="img" aria-roledescription="" aria-braillelabel="⠞⠑⠎⠞" aria-brailleroledescription="⠀"></mjx-speech></mjx-container></div>
       <div class="modal-actions">
         <button type="button" class="btn-ghost" id="latexInsertBtn">insert</button>
-        <button type="button" class="btn-ghost" id="latexCancelBtn">cancel</button>
       </div>
     </div>
   </div>
@@ -1312,7 +1312,6 @@ mjx-math > mjx-mtd {
       <div class="modal-actions">
         <button type="button" class="btn-danger" id="imgDeleteBtn" style="margin-right:auto;">remove</button>
         <button type="button" class="btn-ghost" id="imgApplyBtn">apply</button>
-        <button type="button" class="btn-ghost" id="imgCancelBtn">cancel</button>
       </div>
     </div>
   </div>
@@ -1337,8 +1336,12 @@ mjx-math > mjx-mtd {
         </select>
       </div>
       <label class="toggle-row" for="exportShowPageToggle">
-        <span>show page &amp; margins</span>
+        <span>show page and margins</span>
         <span class="switch"><input id="exportShowPageToggle" type="checkbox" checked=""><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row" for="blendPagesToggle">
+        <span>blend pdf pages</span>
+        <span class="switch"><input id="blendPagesToggle" type="checkbox"><span class="slider"></span></span>
       </label>
       <label class="toggle-row" for="gifDitherToggle">
         <span>dithering</span>
@@ -2230,6 +2233,16 @@ mjx-math > mjx-mtd {
     }
 
     async function saveBlobFile(blob, filename, mime = "application/octet-stream", description = "File") {
+      if (window.AndroidDownloadBridge) {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+        window.AndroidDownloadBridge.saveFileFromDataUrl(dataUrl, filename);
+        return true;
+      }
       if (window.showSaveFilePicker) {
         try {
           const ext = "." + filename.split(".").pop();
@@ -2288,6 +2301,7 @@ mjx-math > mjx-mtd {
         theme: "dark",
         scale: 2,
         showPage: true,
+        blendPages: false,
         gifDither: true
       };
 
@@ -2627,6 +2641,76 @@ mjx-math > mjx-mtd {
     if (quoteButton) quoteButton.addEventListener("click", () => { toggleBlockFormat("blockquote"); closeMenus(); });
     if (ulButton) ulButton.addEventListener("click", () => { execFmt("insertUnorderedList"); closeMenus(); });
 
+    // Android app: dim the system bars while any popup is open.
+    if (window.AndroidDownloadBridge && window.AndroidDownloadBridge.setBarsDimmed) {
+      const backdrops = document.querySelectorAll(".modal-backdrop");
+      const syncBars = () => window.AndroidDownloadBridge.setBarsDimmed(
+        Boolean(document.querySelector(".modal-backdrop.show"))
+      );
+      const barObserver = new MutationObserver(syncBars);
+      backdrops.forEach(el => barObserver.observe(el, { attributes: true, attributeFilter: ["class"] }));
+      syncBars();
+    }
+
+    // Font size
+    if (fontSizeInput) {
+      const applyFontSize = size => {
+        page.style.fontSize = size + "px";
+        saveState();
+      };
+      fontSizeInput.addEventListener("input", () => {
+        const size = parseInt(fontSizeInput.value, 10);
+        if (size >= 6 && size <= 200) applyFontSize(size);
+      });
+      fontSizeInput.addEventListener("change", () => {
+        const size = Math.min(200, Math.max(6, parseInt(fontSizeInput.value, 10) || 16));
+        fontSizeInput.value = size;
+        applyFontSize(size);
+      });
+    }
+
+    // Custom font
+    function installCustomFont(name, dataUrl) {
+      customFontName = name;
+      customFontData = dataUrl;
+      let style = document.getElementById("custom-font-style");
+      if (!style) {
+        style = document.createElement("style");
+        style.id = "custom-font-style";
+        document.head.appendChild(style);
+      }
+      style.textContent = `@font-face { font-family: "luni-custom-font"; src: url("${dataUrl}"); }`;
+      page.style.fontFamily = '"luni-custom-font", sans-serif';
+    }
+
+    const fontButton = document.getElementById("fontButton");
+    if (fontButton && fontInput) {
+      // Android's file picker can grey out fonts when filtered by extension.
+      if (window.AndroidDownloadBridge) fontInput.removeAttribute("accept");
+      fontButton.addEventListener("click", () => {
+        closeMenus();
+        fontInput.click();
+      });
+      fontInput.addEventListener("change", () => {
+        const file = fontInput.files[0];
+        if (!file) return;
+        const match = file.name.toLowerCase().match(/\.(ttf|otf|woff2?)$/);
+        if (!match) {
+          showErrorPopup("not a font", "Please choose a .ttf, .otf, .woff or .woff2 file.");
+          fontInput.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.slice(reader.result.indexOf(",") + 1);
+          installCustomFont("luni-custom-font", `data:font/${match[1]};base64,${base64}`);
+          saveState();
+        };
+        reader.readAsDataURL(file);
+        fontInput.value = "";
+      });
+    }
+
     // LaTeX Modal
     const latexModal = document.getElementById("latexModal");
     const latexInput = document.getElementById("latexInput");
@@ -2671,19 +2755,28 @@ mjx-math > mjx-mtd {
           editingLatexEl = null;
         } else {
           const el = createLatexElement(tex, isBlock);
+          const trailingLine = document.createElement("div");
+          trailingLine.innerHTML = "<br>";
+
           if (restoreEditorSelection()) {
-            const sel = window.getSelection();
-            const r = sel.getRangeAt(0);
-            r.deleteContents();
-            r.insertNode(el);
-            r.setStartAfter(el);
-            r.collapse(true);
-            sel.removeAllRanges();
-            sel.addRange(r);
-            savedEditorRange = r.cloneRange();
+            const range = window.getSelection().getRangeAt(0);
+            range.deleteContents();
+            range.insertNode(trailingLine);
+            range.insertNode(el);
           } else {
             page.appendChild(el);
+            page.appendChild(trailingLine);
           }
+
+          if (latexModal) latexModal.classList.remove("show");
+          page.focus();
+          const newRange = document.createRange();
+          newRange.setStart(trailingLine, 0);
+          newRange.collapse(true);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(newRange);
+          savedEditorRange = newRange.cloneRange();
         }
         if (latexModal) latexModal.classList.remove("show");
         pushHistory(true);
@@ -2833,6 +2926,8 @@ mjx-math > mjx-mtd {
         if (scaleSel) scaleSel.value = String(exportOptions.scale);
         if (showPageToggle) showPageToggle.checked = exportOptions.showPage !== false;
         if (ditherToggle) ditherToggle.checked = exportOptions.gifDither;
+        const blendToggle = document.getElementById("blendPagesToggle");
+        if (blendToggle) blendToggle.checked = Boolean(exportOptions.blendPages);
         if (exportModal) exportModal.classList.add("show");
       });
     }
@@ -2847,6 +2942,8 @@ mjx-math > mjx-mtd {
         if (scaleSel) exportOptions.scale = parseInt(scaleSel.value, 10) || 2;
         if (showPageToggle) exportOptions.showPage = showPageToggle.checked;
         if (ditherToggle) exportOptions.gifDither = ditherToggle.checked;
+        const blendToggle = document.getElementById("blendPagesToggle");
+        if (blendToggle) exportOptions.blendPages = blendToggle.checked;
         if (exportModal) exportModal.classList.remove("show");
         saveUiSettings();
       });
@@ -2903,13 +3000,14 @@ mjx-math > mjx-mtd {
           font-size: ${fontSizeCss};
           color: ${fg};
         }
+        .page div, .page li, .page h1, .page h2, .page blockquote { text-align: start; }
         h1 { font-size: 1.75em; margin: 0.5em 0 0.25em; color: ${accent}; line-height: 1.25; }
         h2 { font-size: 1.35em; margin: 0.5em 0 0.25em; color: ${accent}; line-height: 1.3; }
         h1, h2, blockquote, figure, .latex-block, img { break-inside: avoid; page-break-inside: avoid; }
         mjx-assistive-mml { display: none !important; }
         code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: ${isLight ? "#f0ebf8" : "#17121f"}; border: 1px solid ${border}; padding: 1px 4px; border-radius: 3px; color: ${isLight ? "#4c2a85" : "#e4c9ff"}; }
-        blockquote { border-left: 3px solid ${accent}; background: rgba(157, 122, 199, 0.08); padding: 6px 14px; margin: 0.5em 0; border-radius: 0 6px 6px 0; }
-        ul { margin: 0.35em 0; padding-left: 1.4em; }
+        blockquote { border-inline-start: 3px solid ${accent}; background: rgba(157, 122, 199, 0.08); padding: 6px 14px; margin: 0.5em 0; border-start-end-radius: 6px; border-end-end-radius: 6px; }
+        ul, ol { margin: 0.35em 0; padding-inline-start: 1.4em; }
         .latex-inline, .latex-block { display: inline-flex; align-items: center; background: rgba(157, 122, 199, 0.11); border: 1px solid rgba(157, 122, 199, 0.3); color: ${fg}; border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
         .latex-block { display: flex; justify-content: center; padding: 10px 14px; margin: 8px 0; }
         .latex-inline svg, .latex-block svg { max-width: 100%; height: auto; color: currentColor; fill: currentColor; }
@@ -2932,7 +3030,7 @@ mjx-math > mjx-mtd {
         : getComputedStyle(page).fontFamily;
 
       const width = Math.max(640, Math.min(960, page.clientWidth || 800));
-      const height = Math.max(360, page.scrollHeight + (showPage ? 96 : 48));
+      const margin = 32;
 
       const clone = page.cloneNode(true);
       clone.removeAttribute("contenteditable");
@@ -2942,12 +3040,42 @@ mjx-math > mjx-mtd {
       clone.style.maxWidth = "none";
 
       const styleCss = buildExportDocumentStyle(isLight, showPage, fontFamilyCss, true);
-      const htmlStr = new XMLSerializer().serializeToString(clone);
+
+      const frame = document.createElement("div");
+      frame.className = "export-frame";
+      Object.assign(frame.style, {
+        boxSizing: "border-box",
+        display: "flow-root",
+        width: width + "px",
+        padding: margin + "px",
+        background: showPage ? bg : card,
+        color: isLight ? "#1f1926" : "#eee5f8",
+        fontFamily: fontFamilyCss,
+        fontSize: getComputedStyle(page).fontSize,
+        lineHeight: getComputedStyle(page).lineHeight
+      });
+      frame.appendChild(clone);
+      const frameCss = styleCss + " .export-frame * { box-sizing: border-box; }";
+
+      const host = document.createElement("div");
+      host.style.cssText = "position:fixed;left:-10000px;top:0;";
+      const shadow = host.attachShadow({ mode: "open" });
+      const styleEl = document.createElement("style");
+      styleEl.textContent = frameCss;
+      shadow.append(styleEl, frame);
+      document.body.appendChild(host);
+      await Promise.all([...frame.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (document.fonts) await document.fonts.ready;
+      const height = Math.ceil(frame.getBoundingClientRect().height);
+      const htmlStr = new XMLSerializer().serializeToString(frame);
+      host.remove();
+
+      const drawHeight = Math.ceil(height * 1.25) + 100;
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${drawHeight}">
           <foreignObject width="100%" height="100%">
             <div xmlns="http://www.w3.org/1999/xhtml">
-              <style>${styleCss}</style>
+              <style>${frameCss}</style>
               ${htmlStr}
             </div>
           </foreignObject>
@@ -2963,13 +3091,36 @@ mjx-math > mjx-mtd {
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      canvas.height = Math.max(1, Math.round(drawHeight * scale));
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
       ctx.fillStyle = showPage ? bg : card;
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
-      return canvas;
+      ctx.fillRect(0, 0, width, drawHeight);
+      ctx.drawImage(img, 0, 0, width, drawHeight);
+      return trimBottom(canvas, showPage ? margin * scale : (margin + 12) * scale);
+    }
+
+    function trimBottom(canvas, keep) {
+      const w = canvas.width, h = canvas.height;
+      const ctx = canvas.getContext("2d");
+      const bgPixel = ctx.getImageData(0, h - 1, 1, 1).data;
+      let last = h - 1;
+      for (; last > 0; last--) {
+        const row = ctx.getImageData(0, last, w, 1).data;
+        let differs = false;
+        for (let i = 0; i < row.length; i += 4) {
+          if (Math.abs(row[i] - bgPixel[0]) + Math.abs(row[i + 1] - bgPixel[1]) + Math.abs(row[i + 2] - bgPixel[2]) > 3) {
+            differs = true;
+            break;
+          }
+        }
+        if (differs) break;
+      }
+      const out = document.createElement("canvas");
+      out.width = w;
+      out.height = Math.min(h, Math.round(last + 1 + keep));
+      out.getContext("2d").drawImage(canvas, 0, 0);
+      return out;
     }
 
     function encodeGif332(canvas, dither) {
@@ -3112,8 +3263,7 @@ mjx-math > mjx-mtd {
     if (exportPdfBtn) {
       exportPdfBtn.addEventListener("click", () => {
         closeMenus();
-        const win = window.open("", "_blank");
-        if (!win) { showErrorPopup("popup blocked", "Please allow popups to export as PDF."); return; }
+        const bridge = window.AndroidDownloadBridge;
         const isLight = exportOptions.theme === "light";
         const showPage = exportOptions.showPage !== false;
         const fontFamilyCss = customFontData
@@ -3122,27 +3272,175 @@ mjx-math > mjx-mtd {
         const clone = page.cloneNode(true);
         clone.removeAttribute("contenteditable");
         clone.querySelectorAll("mjx-assistive-mml").forEach(m => m.remove());
-        const styleCss = buildExportDocumentStyle(isLight, showPage, fontFamilyCss, true);
-        win.document.head.innerHTML = `<title>${(documentName && documentName.value) || "Charoite"}</title><style>${styleCss}</style>`;
-        win.document.body.appendChild(clone);
-        const triggerPrint = () => {
-          win.focus();
-          win.print();
-        };
-        if (win.document.fonts && win.document.fonts.ready) {
-          win.document.fonts.ready.then(() => setTimeout(triggerPrint, 120));
+        let styleCss = buildExportDocumentStyle(isLight, showPage, fontFamilyCss, true);
+        if (exportOptions.blendPages) {
+          // Blended: side margins and lines run straight through every page break.
+          const outer = showPage ? (isLight ? "#ffffff" : "#17121f") : (isLight ? "#ffffff" : "#211a29");
+          styleCss += `
+            @page { margin: 0; }
+            html, body { margin: 0; padding: 0; background: ${outer}; }
+            .page {
+              /* top and bottom only show on the very first and last page */
+              margin: ${showPage ? "10mm 10mm" : "0"};
+              border-radius: ${showPage ? "4px" : "0"};
+              padding: 0 10mm;
+              -webkit-box-decoration-break: slice;
+              box-decoration-break: slice;
+            }
+            .sheet-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+            .sheet-table td { padding: 0; }
+            .sheet-space { height: 14mm; }`;
         } else {
-          setTimeout(triggerPrint, 250);
+          // Separate: a full sheet frame on every page, like a word processor.
+          const outer = showPage ? (isLight ? "#ffffff" : "#17121f") : (isLight ? "#ffffff" : "#211a29");
+          styleCss += `
+            @page { margin: 0; }
+            html { margin: 0; padding: 0; background: ${outer}; }
+            body { margin: 0; padding: 0; background: transparent; }
+            .page { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+            .sheet-frame {
+              position: fixed; top: 10mm; bottom: 10mm; left: 10mm; right: 10mm; z-index: -1;
+              background: ${isLight ? "#ffffff" : "#211a29"};
+              border: 1px solid ${isLight ? "#c9bfd6" : "#3c2c4b"};
+              border-radius: 4px;
+            }
+            .sheet-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+            .sheet-table td { padding: 0 18mm; }
+            .sheet-space { height: 18mm; }`;
         }
+        // The table's head and foot repeat on each page, leaving top and bottom room.
+        const table = document.createElement("table");
+        table.className = "sheet-table";
+        const space = '<tr><td><div class="sheet-space"></div></td></tr>';
+        table.innerHTML = `<thead>${space}</thead><tfoot>${space}</tfoot><tbody><tr><td></td></tr></tbody>`;
+        const cell = table.querySelector("tbody td");
+        let printContent = clone;
+        if (exportOptions.blendPages) {
+          // Table goes inside the page, so the side lines still run straight through.
+          cell.append(...clone.childNodes);
+          clone.appendChild(table);
+        } else {
+          printContent = document.createElement("div");
+          if (showPage) {
+            const sheet = document.createElement("div");
+            sheet.className = "sheet-frame";
+            printContent.appendChild(sheet);
+          }
+          cell.appendChild(clone);
+          printContent.appendChild(table);
+        }
+        if (bridge) {
+          const name = (documentName && documentName.value) || "Charoite";
+          const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${styleCss}
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style></head><body>${printContent.outerHTML}</body></html>`;
+          bridge.printHtmlDocument(html, name);
+          return;
+        }
+        // Browser: print from a hidden frame, so no new tab opens.
+        document.getElementById("printFrame")?.remove();
+        const frame = document.createElement("iframe");
+        frame.id = "printFrame";
+        frame.setAttribute("aria-hidden", "true");
+        frame.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0;";
+        document.body.appendChild(frame);
+
+        const name = (documentName && documentName.value) || "Charoite";
+        const doc = frame.contentDocument;
+        doc.open();
+        doc.write("<!DOCTYPE html><html><head><meta charset=\"utf-8\"></head><body></body></html>");
+        doc.close();
+        doc.title = name;
+        const style = doc.createElement("style");
+        style.textContent = styleCss;
+        doc.head.appendChild(style);
+        doc.body.appendChild(doc.importNode(printContent, true));
+
+        const triggerPrint = async () => {
+          await Promise.all([...doc.images].map(i => i.decode().catch(() => {})));
+          await doc.fonts.ready;
+          const oldTitle = document.title;
+          document.title = name;
+          frame.contentWindow.addEventListener("afterprint", () => { document.title = oldTitle; }, { once: true });
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        };
+        setTimeout(triggerPrint, 150);
       });
     }
 
-    function updateTextDirection() {
-      const t = page.innerText || "";
-      const rtl = (t.match(/[\u0590-\u08FF]/g) || []).length;
-      const ltr = (t.match(/[A-Za-z]/g) || []).length;
-      page.dir = rtl > ltr ? "rtl" : "ltr";
+    let isComposingText = false;
+
+    function wrapLooseLines() {
+      const isBlock = n => n.nodeType === 1 && /^(DIV|P|UL|OL|H[1-6]|BLOCKQUOTE|FIGURE|PRE|TABLE|HR)$/.test(n.tagName);
+      const runs = [];
+      let run = [];
+      const endRun = () => {
+        if (run.some(n => n.nodeType === 1 || n.textContent.trim())) runs.push(run);
+        run = [];
+      };
+      page.childNodes.forEach(n => {
+        if (isBlock(n)) { endRun(); return; }
+        run.push(n);
+        if (n.nodeName === "BR") endRun();
+      });
+      endRun();
+      if (!runs.length) return;
+
+      const sel = window.getSelection();
+      let node = sel.anchorNode, offset = sel.anchorOffset, after = false;
+      const hadCursor = node && page.contains(node);
+      if (node === page) {
+        after = offset >= page.childNodes.length;
+        node = after ? page.lastChild : page.childNodes[offset];
+      }
+      const onPage = sel.anchorNode === page;
+
+      runs.forEach(nodes => {
+        const line = document.createElement("div");
+        page.insertBefore(line, nodes[0]);
+        nodes.forEach(n => line.appendChild(n));
+      });
+
+      if (hadCursor && node) {
+        const range = document.createRange();
+        if (!onPage) range.setStart(node, offset);
+        else if (after && node.nodeName !== "BR") range.setStartAfter(node);
+        else range.setStartBefore(node);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
     }
+
+    function directionOf(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let rtl = 0, ltr = 0, first = null;
+      while (walker.nextNode()) {
+        const textNode = walker.currentNode;
+        if (textNode.parentElement.closest(".latex-inline, .latex-block")) continue;
+        for (const letter of textNode.textContent.match(/\p{L}/gu) || []) {
+          const isRtl = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/.test(letter);
+          if (isRtl) rtl++; else ltr++;
+          if (!first) first = isRtl ? "rtl" : "ltr";
+        }
+      }
+      if (rtl === ltr) return first;
+      return rtl > ltr ? "rtl" : "ltr";
+    }
+
+    function updateTextDirection() {
+      page.dir = "ltr";
+      if (!isComposingText) wrapLooseLines();
+      page.querySelectorAll("div, ul, ol, li, h1, h2, blockquote").forEach(el => {
+        if (el.closest(".latex-inline, .latex-block")) return;
+        const dir = directionOf(el);
+        if (!dir) el.removeAttribute("dir");
+        else if (el.getAttribute("dir") !== dir) el.setAttribute("dir", dir);
+      });
+    }
+    page.addEventListener("compositionstart", () => { isComposingText = true; });
+    page.addEventListener("compositionend", () => { isComposingText = false; updateTextDirection(); });
+    page.addEventListener("input", updateTextDirection);
 
     async function saveUiSettings() {
       await dbSet(UI_SETTINGS_KEY, { autoUnicodeEnabled, symbolBarVisible, activeSymbolCategory, exportOptions });
@@ -3161,7 +3459,6 @@ mjx-math > mjx-mtd {
       });
     }
 
-    // --- Events & Shortcuts ---
     page.addEventListener("keydown", e => {
       if (e.key === "Backspace" && lastAutoConversion) {
         const sel = window.getSelection();
@@ -3220,7 +3517,6 @@ mjx-math > mjx-mtd {
       }
     });
 
-    // Init
     (async function init() {
       const ui = await dbGet(UI_SETTINGS_KEY);
       if (ui) {

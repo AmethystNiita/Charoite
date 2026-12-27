@@ -1,9 +1,5 @@
 <!DOCTYPE html>
 <html lang="en" data-text-mode="off"><head>
-
-
-
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Charoite</title>
@@ -80,7 +76,6 @@
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
-    /* Topbar & Menus */
     .topbar {
       height: 48px;
       min-height: 48px;
@@ -94,7 +89,6 @@
       z-index: 30;
     }
 
-    /* own layer, so top bar text renders the same when the page gets focus */
     .topbar { position: relative; transform: translateZ(0); }
 
     .menu { position: relative; }
@@ -257,7 +251,6 @@
       box-shadow: 0 0 0 2px rgba(157, 122, 199, 0.14);
     }
 
-    /* Symbol Bar */
     .symbol-bar {
       background: #1d1527;
       border-bottom: 1px solid #3c2b4c;
@@ -322,7 +315,6 @@
       color: var(--purple-light);
     }
 
-    /* Workspace & Page */
     .workspace {
       flex: 1;
       overflow: auto;
@@ -377,12 +369,10 @@
     .page ul { margin: 0.35em 0; padding-left: 1.4em; }
     .page s, .page strike { opacity: 0.78; }
 
-    /* Prevent MathJax assistive MathML from rendering alongside SVG */
     mjx-assistive-mml {
       display: none !important;
     }
 
-    /* MathJax error styling */
     mjx-merror,
     .mjx-error,
     [data-mjx-error],
@@ -404,7 +394,6 @@
       fill: #17121f !important;
     }
 
-    /* LaTeX rendered nodes (MathJax SVG) */
     .latex-inline, .latex-block {
       display: inline-flex;
       align-items: center;
@@ -439,7 +428,6 @@
       background: rgba(157, 122, 199, 0.2);
     }
 
-    /* Figures / Images */
     figure.ch-fig {
       display: block;
       margin: 10px 0;
@@ -467,7 +455,6 @@
       cursor: pointer;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -488,7 +475,6 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.error { border-color: var(--danger); color: #ffd4d8; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -634,7 +620,6 @@
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
-    /* Info Grid & Recent List */
     .info-grid {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -1003,7 +988,7 @@ mjx-math > mjx-mtd {
   top: -10px;
   left: -10px;
 }
-@media (prefers-color-scheme: dark) /* menu */ {
+@media (prefers-color-scheme: dark) {
   .CtxtMenu_Menu {
   color: #E0E0E0;
   background-color: #242436;
@@ -1056,7 +1041,6 @@ mjx-math > mjx-mtd {
 }</style></head>
 <body class="__text_mode_READY__">
 
-  <!-- Top Navigation Bar -->
   <div class="topbar">
     <div class="menu">
       <button class="menu-button" id="fileButton">file</button>
@@ -1148,7 +1132,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Symbol Palette Bar -->
   <div class="symbol-bar" id="symbolBar">
     <div class="symbol-tabs" id="symbolTabs">
       <button class="symbol-tab active" data-cat="subSup">sub / sup</button>
@@ -1161,12 +1144,10 @@ mjx-math > mjx-mtd {
     <div class="symbol-strip" id="symbolStrip"><button type="button" class="sym-btn" title="Insert ₀">₀</button><button type="button" class="sym-btn" title="Insert ₁">₁</button><button type="button" class="sym-btn" title="Insert ₂">₂</button><button type="button" class="sym-btn" title="Insert ₃">₃</button><button type="button" class="sym-btn" title="Insert ₄">₄</button><button type="button" class="sym-btn" title="Insert ₅">₅</button><button type="button" class="sym-btn" title="Insert ₆">₆</button><button type="button" class="sym-btn" title="Insert ₇">₇</button><button type="button" class="sym-btn" title="Insert ₈">₈</button><button type="button" class="sym-btn" title="Insert ₉">₉</button><button type="button" class="sym-btn" title="Insert ₊">₊</button><button type="button" class="sym-btn" title="Insert ₋">₋</button><button type="button" class="sym-btn" title="Insert ₌">₌</button><button type="button" class="sym-btn" title="Insert ₍">₍</button><button type="button" class="sym-btn" title="Insert ₎">₎</button><button type="button" class="sym-btn" title="Insert ₙ">ₙ</button><button type="button" class="sym-btn" title="Insert ᵢ">ᵢ</button><button type="button" class="sym-btn" title="Insert ₓ">ₓ</button><button type="button" class="sym-btn" title="Insert ⁰">⁰</button><button type="button" class="sym-btn" title="Insert ¹">¹</button><button type="button" class="sym-btn" title="Insert ²">²</button><button type="button" class="sym-btn" title="Insert ³">³</button><button type="button" class="sym-btn" title="Insert ⁴">⁴</button><button type="button" class="sym-btn" title="Insert ⁵">⁵</button><button type="button" class="sym-btn" title="Insert ⁶">⁶</button><button type="button" class="sym-btn" title="Insert ⁷">⁷</button><button type="button" class="sym-btn" title="Insert ⁸">⁸</button><button type="button" class="sym-btn" title="Insert ⁹">⁹</button><button type="button" class="sym-btn" title="Insert ⁺">⁺</button><button type="button" class="sym-btn" title="Insert ⁻">⁻</button><button type="button" class="sym-btn" title="Insert ⁼">⁼</button><button type="button" class="sym-btn" title="Insert ⁽">⁽</button><button type="button" class="sym-btn" title="Insert ⁾">⁾</button><button type="button" class="sym-btn" title="Insert ⁿ">ⁿ</button><button type="button" class="sym-btn" title="Insert ⁱ">ⁱ</button><button type="button" class="sym-btn" title="Insert ˣ">ˣ</button></div>
   </div>
 
-  <!-- Main Workspace -->
   <main class="workspace">
     <div id="page" class="page" contenteditable="true" spellcheck="false" dir="ltr" style="font-size: 16px;"></div>
   </main>
 
-  <!-- Encrypt Modal -->
   <div class="modal-backdrop" id="encryptModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="encryptModal" aria-label="close">×</button>
@@ -1192,7 +1173,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Decrypt Modal -->
   <div class="modal-backdrop" id="decryptModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="decryptModal" aria-label="close">×</button>
@@ -1210,7 +1190,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Wrong Password / Error Modal -->
   <div class="modal-backdrop" id="errorModal" aria-hidden="true">
     <div class="modal-card" style="max-width: 340px;">
       <button type="button" class="modal-close" data-close="errorModal" aria-label="close">×</button>
@@ -1222,7 +1201,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Confirm New Modal -->
   <div class="modal-backdrop" id="confirmNewModal" aria-hidden="true">
     <div class="modal-card" style="max-width: 360px;">
       <button type="button" class="modal-close" data-close="confirmNewModal" aria-label="close">×</button>
@@ -1234,7 +1212,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Info Modal (General / Others) -->
   <div class="modal-backdrop" id="infoModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="infoModal" aria-label="close">×</button>
@@ -1243,7 +1220,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Recent Documents Modal -->
   <div class="modal-backdrop" id="recentModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="recentModal" aria-label="close">×</button>
@@ -1255,7 +1231,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Find & Replace Modal -->
   <div class="modal-backdrop" id="findModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="findModal" aria-label="close">×</button>
@@ -1283,7 +1258,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Custom Symbol Presets Modal -->
   <div class="modal-backdrop" id="presetsModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="presetsModal" aria-label="close">×</button>
@@ -1296,7 +1270,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- LaTeX Modal -->
   <div class="modal-backdrop" id="latexModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="latexModal" aria-label="close">×</button>
@@ -1316,7 +1289,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Image Options Modal -->
   <div class="modal-backdrop" id="imageModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="imageModal" aria-label="close">×</button>
@@ -1345,7 +1317,6 @@ mjx-math > mjx-mtd {
     </div>
   </div>
 
-  <!-- Export Options Modal -->
   <div class="modal-backdrop" id="exportModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close="exportModal" aria-label="close">×</button>
@@ -1388,7 +1359,6 @@ mjx-math > mjx-mtd {
     const RECENT_KEY = "recent_docs";
     const MAX_HISTORY = 60;
 
-    // Elements
     const page = document.getElementById("page");
     const documentName = document.getElementById("documentName");
 
@@ -1415,7 +1385,6 @@ mjx-math > mjx-mtd {
     const fontInput = document.getElementById("fontInput");
     const imageInput = document.getElementById("imageInput");
 
-    // App State
     let customFontName = null;
     let customFontData = null;
     let autoUnicodeEnabled = false;
@@ -1455,7 +1424,7 @@ mjx-math > mjx-mtd {
     }
 
     function restoreEditorSelection() {
-      const wanted = savedEditorRange; // focus() would overwrite it with the start
+      const wanted = savedEditorRange;
       page.focus();
       const sel = window.getSelection();
       if (!sel) return false;
@@ -1492,7 +1461,6 @@ mjx-math > mjx-mtd {
       if (modalEl) modalEl.classList.add("show");
     }
 
-    // Wire all top-right X / data-close buttons
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = document.getElementById(btn.dataset.close);
@@ -1500,7 +1468,6 @@ mjx-math > mjx-mtd {
       });
     });
 
-    // --- IndexedDB ---
     let dbPromise = null;
     function openDb() {
       if (dbPromise) return dbPromise;
@@ -1550,7 +1517,6 @@ mjx-math > mjx-mtd {
       } catch {}
     }
 
-    // --- Undo / Redo History ---
     function updateUndoRedoUI() {
       if (undoBtn) undoBtn.disabled = historyIndex <= 0;
       if (redoBtn) redoBtn.disabled = historyIndex >= historyStack.length - 1;
@@ -1612,7 +1578,6 @@ mjx-math > mjx-mtd {
     if (undoMenuBtn) undoMenuBtn.addEventListener("click", () => { doUndo(); closeMenus(); });
     if (redoMenuBtn) redoMenuBtn.addEventListener("click", () => { doRedo(); closeMenus(); });
 
-    // --- Menus ---
     function closeMenus() {
       [fileMenu, editMenu, insertMenu, symbolsMenu].forEach(m => m && m.classList.remove("show"));
       [fileButton, editButton, insertButton, symbolsButton].forEach(b => b && b.classList.remove("active"));
@@ -1633,7 +1598,6 @@ mjx-math > mjx-mtd {
     wireMenu(insertButton, insertMenu);
     wireMenu(symbolsButton, symbolsMenu);
     if (insertButton) insertButton.addEventListener("mousedown", e => e.preventDefault());
-    // remember the caret spot, then hide the blinking cursor
     if (insertButton) insertButton.addEventListener("click", () => {
       saveEditorSelection();
       window.getSelection().removeAllRanges();
@@ -1641,7 +1605,6 @@ mjx-math > mjx-mtd {
     });
     document.addEventListener("click", closeMenus);
 
-    // --- LaTeX Renderer (MathJax SVG, NewCM font, no duplicate assistive MathML) ---
     async function waitForMathJaxReady(timeoutMs = 3500) {
       const start = Date.now();
       while (Date.now() - start < timeoutMs) {
@@ -1714,7 +1677,6 @@ mjx-math > mjx-mtd {
       });
     }
 
-    // --- Symbol Palette & Custom Presets ---
     const SYMBOL_CATEGORIES = {
       subSup: [
         "₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉", "₊", "₋", "₌", "₍", "₎", "ₙ", "ᵢ", "ₓ",
@@ -1962,7 +1924,6 @@ mjx-math > mjx-mtd {
       closeMenus();
     });
 
-    // --- Custom Presets Modal ---
     const presetsModal = document.getElementById("presetsModal");
     const presetList = document.getElementById("presetList");
     const newPresetInput = document.getElementById("newPresetInput");
@@ -2011,7 +1972,6 @@ mjx-math > mjx-mtd {
       });
     }
 
-    // --- Crypto (AES-CTR silent-garble OR AES-GCM verified) ---
     async function deriveAesKey(password, algo, usage) {
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
       return crypto.subtle.importKey("raw", hash, { name: algo }, false, usage);
@@ -2041,7 +2001,7 @@ mjx-math > mjx-mtd {
     }
 
     function isGcmBytes(bytes) {
-      return bytes.length > 16 && bytes[0] === 67 && bytes[1] === 72 && bytes[2] === 71 && bytes[3] === 49; // "CHG1"
+      return bytes.length > 16 && bytes[0] === 67 && bytes[1] === 72 && bytes[2] === 71 && bytes[3] === 49;
     }
 
     async function decryptBytes(bytes, password) {
@@ -2061,7 +2021,6 @@ mjx-math > mjx-mtd {
       }
     }
 
-    // Encrypt Modal
     const encryptModal = document.getElementById("encryptModal");
     const encryptToggle = document.getElementById("encryptToggle");
     const verifyPasswordToggle = document.getElementById("verifyPasswordToggle");
@@ -2123,7 +2082,6 @@ mjx-math > mjx-mtd {
       });
     }
 
-    // Decrypt Modal
     const decryptModal = document.getElementById("decryptModal");
     const decryptPasswordInput = document.getElementById("decryptPasswordInput");
     const toggleDecryptPwVis = document.getElementById("toggleDecryptPwVis");
@@ -2163,7 +2121,6 @@ mjx-math > mjx-mtd {
       });
     }
 
-    // --- .charoite Serialization ---
     function escapeAttr(v) {
       return String(v).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
     }
@@ -2272,7 +2229,6 @@ mjx-math > mjx-mtd {
       renderSymbolStrip(activeSymbolCategory);
     }
 
-    // --- Save / Load / New ---
     async function saveBlobFile(blob, filename, mime = "application/octet-stream", description = "File") {
       if (window.showSaveFilePicker) {
         try {
@@ -2965,7 +2921,6 @@ mjx-math > mjx-mtd {
       `;
     }
 
-    // PDF-matching SVG foreignObject -> Canvas renderer for PNG/JPG/GIF exports
     async function renderExportCanvas() {
       const scale = exportOptions.scale || 2;
       const isLight = exportOptions.theme === "light";
@@ -2998,7 +2953,6 @@ mjx-math > mjx-mtd {
           </foreignObject>
         </svg>`;
 
-      // data: URL (not blob:) keeps the canvas untainted in Chromium
       const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       const img = new Image();
       await new Promise((resolve, reject) => {

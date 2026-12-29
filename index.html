@@ -2153,6 +2153,14 @@ mjx-math > mjx-mtd {
           if (decryptModal) decryptModal.classList.remove("show");
           pendingDecryptData = null;
           loadCharoite(decoded, filename);
+          // Opening an encrypted file turns encryption on, keeps the same password,
+          // and matches verify mode to how the file was locked (GCM = verify, CTR = no verify)
+          encryptEnabled = true;
+          encryptPassword = pw;
+          encryptVerifyPassword = isGcmBytes(bytes);
+          updateEncryptUI();
+          applyUiOptionStates();
+          saveUiSettings();
           saveState();
         } catch {
           showErrorPopup("wrong password", "the password you entered is incorrect or the file is corrupted");

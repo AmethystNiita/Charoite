@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-text-mode="off"><head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Charoite</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23eee8f7%22/%3E%3Cpath d=%22M32 8 50 24 43 50 21 56 12 31Z%22 fill=%22%239b72c4%22/%3E%3Cpath d=%22M32 8 38 29 21 56 12 31Z%22 fill=%22%23c9a8e8%22/%3E%3Cpath d=%22M32 8 50 24 38 29Z%22 fill=%22%23e1c8f2%22/%3E%3Cpath d=%22M38 29 50 24 43 50 21 56Z%22 fill=%22%237b4fa3%22/%3E%3C/svg%3E">
   <script>
@@ -21,6 +21,8 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js" async="" crossorigin="anonymous"></script>
   <style>
+    * { -webkit-tap-highlight-color: transparent; }
+
     :root {
       --bg: #17121f;
       --bar: #241a31;
@@ -350,6 +352,9 @@
     .page div, .page li, .page h1, .page h2, .page blockquote {
       text-align: start;
     }
+    .page .ch-spoiler { background: #3c2c4b; color: transparent; border-radius: 3px; padding: 0 2px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+    .page .ch-spoiler:hover { background: #4d3a60; }
+    .page .ch-spoiler.revealed { background: rgba(157, 122, 199, 0.18); color: inherit; }
     .page h1 { font-size: 1.75em; margin: 0.5em 0 0.25em; color: var(--purple-light); line-height: 1.25; }
     .page h2 { font-size: 1.35em; margin: 0.5em 0 0.25em; color: var(--purple-light); line-height: 1.3; }
     .page blockquote {
@@ -433,12 +438,14 @@
     }
 
     figure.ch-fig {
-      display: block;
-      margin: 10px 0;
+      display: inline-block;
+      vertical-align: bottom;
+      margin: 4px 0;
       max-width: 100%;
     }
     figure.ch-fig[data-align="center"] { text-align: center; }
     figure.ch-fig[data-align="right"] { text-align: right; }
+    figure.ch-fig[data-align="center"], figure.ch-fig[data-align="right"] { display: block; }
     figure.ch-fig img {
       max-width: 100%;
       height: auto;
@@ -447,6 +454,9 @@
       border: 1px solid transparent;
     }
     figure.ch-fig img:hover { border-color: var(--purple); }
+    figure.ch-audio { display: inline-block; vertical-align: middle; margin: 4px 0; max-width: 100%; }
+    figure.ch-audio audio { display: block; max-width: 100%; height: 36px; border-radius: 18px; }
+    figure.ch-audio[data-align="center"], figure.ch-audio[data-align="right"] { display: block; }
     figure.ch-fig figcaption {
       font-size: 0.85em;
       color: var(--muted);
@@ -1098,6 +1108,7 @@ mjx-math > mjx-mtd {
         <button id="italicButton">italic</button>
         <button id="underlineButton">underline</button>
         <button id="strikeButton">strikethrough</button>
+        <button id="spoilerButton">spoiler</button>
         <button id="codeButton">inline code</button>
         <div class="separator"></div>
         <button id="h1Button">heading 1</button>
@@ -1112,6 +1123,7 @@ mjx-math > mjx-mtd {
       <div class="dropdown" id="insertMenu">
         <button id="insertLatexButton">LaTeX</button>
         <button id="insertImageButton">image</button>
+        <button id="insertAudioButton">audio</button>
       </div>
     </div>
 
@@ -1128,6 +1140,7 @@ mjx-math > mjx-mtd {
     <input id="importInput" type="file" accept=".txt,text/plain" hidden="">
     <input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden="">
     <input id="imageInput" type="file" accept="image/*" hidden="">
+    <input id="audioInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" hidden="">
 
     <div class="topbar-right">
       <button class="icon-btn" id="undoBtn">↶</button>
@@ -1362,6 +1375,31 @@ mjx-math > mjx-mtd {
     const RECENT_KEY = "recent_docs";
     const MAX_HISTORY = 60;
 
+    const audioById = new Map();
+    const audioIdByData = new Map();
+    function snapshotHtml(html) {
+      if (!html.includes("src=\"data:audio/")) return html;
+      return html.replace(/ src="(data:audio\/[^"]*)"/g, (_, data) => {
+        let id = audioIdByData.get(data);
+        if (id === undefined) {
+          id = audioById.size + 1;
+          audioById.set(id, data);
+          audioIdByData.set(data, id);
+        }
+        return ` data-ref="${id}"`;
+      });
+    }
+    function restoreHtml(html) {
+      if (!html.includes("data-ref=")) return html;
+      return html.replace(/<audio([^>]*?) data-ref="(\d+)"/g, (m, attrs, id) => {
+        const data = audioById.get(Number(id));
+        return data ? `<audio${attrs} src="${data}"` : m;
+      });
+    }
+    function savableHistory(stack) {
+      return stack.some(h => h.includes("data-ref=")) ? [] : stack.slice(-20);
+    }
+
     const page = document.getElementById("page");
     const documentName = document.getElementById("documentName");
 
@@ -1527,7 +1565,7 @@ mjx-math > mjx-mtd {
 
     function pushHistory(immediate = false) {
       if (isRestoringHistory) return;
-      const snap = page.innerHTML;
+      const snap = snapshotHtml(page.innerHTML);
       if (immediate) {
         clearTimeout(historyTimer);
         if (historyStack[historyIndex] === snap) return;
@@ -1540,7 +1578,7 @@ mjx-math > mjx-mtd {
       }
       clearTimeout(historyTimer);
       historyTimer = setTimeout(() => {
-        if (historyStack[historyIndex] === page.innerHTML) return;
+        if (historyStack[historyIndex] === snap) return;
         historyStack = historyStack.slice(0, historyIndex + 1);
         historyStack.push(page.innerHTML);
         if (historyStack.length > MAX_HISTORY) historyStack.shift();
@@ -1554,7 +1592,7 @@ mjx-math > mjx-mtd {
       if (historyIndex <= 0) return;
       isRestoringHistory = true;
       historyIndex--;
-      page.innerHTML = historyStack[historyIndex];
+      page.innerHTML = restoreHtml(historyStack[historyIndex]);
       isRestoringHistory = false;
       updateUndoRedoUI();
       updateTextDirection();
@@ -1566,7 +1604,7 @@ mjx-math > mjx-mtd {
       if (historyIndex >= historyStack.length - 1) return;
       isRestoringHistory = true;
       historyIndex++;
-      page.innerHTML = historyStack[historyIndex];
+      page.innerHTML = restoreHtml(historyStack[historyIndex]);
       isRestoringHistory = false;
       updateUndoRedoUI();
       updateTextDirection();
@@ -1603,8 +1641,6 @@ mjx-math > mjx-mtd {
     if (insertButton) insertButton.addEventListener("mousedown", e => e.preventDefault());
     if (insertButton) insertButton.addEventListener("click", () => {
       saveEditorSelection();
-      window.getSelection().removeAllRanges();
-      page.blur();
     });
     document.addEventListener("click", closeMenus);
 
@@ -2117,6 +2153,14 @@ mjx-math > mjx-mtd {
           if (decryptModal) decryptModal.classList.remove("show");
           pendingDecryptData = null;
           loadCharoite(decoded, filename);
+          // Opening an encrypted file turns encryption on, keeps the same password,
+          // and matches verify mode to how the file was locked (GCM = verify, CTR = no verify)
+          encryptEnabled = true;
+          encryptPassword = pw;
+          encryptVerifyPassword = isGcmBytes(bytes);
+          updateEncryptUI();
+          applyUiOptionStates();
+          saveUiSettings();
           saveState();
         } catch {
           showErrorPopup("wrong password", "the password you entered is incorrect or the file is corrupted");
@@ -2128,14 +2172,47 @@ mjx-math > mjx-mtd {
       return String(v).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
     }
 
+    const toKebab = key => key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+    const toCamel = key => key.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
+    function formatSettings(sections) {
+      const items = [];
+      for (const [section, options] of Object.entries(sections)) {
+        for (const [key, value] of Object.entries(options)) {
+          if (value === undefined || value === null) continue;
+          const text = typeof value === "boolean" ? (value ? "True" : "False")
+            : typeof value === "number" ? String(value)
+            : `"${escapeAttr(value)}"`;
+          items.push(`{${section}.${toKebab(key)}=${text}}`);
+        }
+      }
+      return `settings=[${items.join(",")}]`;
+    }
+
+    function parseSettings(body) {
+      const sections = {};
+      const re = /\{([a-z0-9-]+)\.([a-z0-9-]+)=(?:"((?:\\.|[^"\\])*)"|([^}"]*))\}/g;
+      let match;
+      while ((match = re.exec(body)) !== null) {
+        const [, section, key, quoted, bare] = match;
+        const value = quoted !== undefined ? quoted.replace(/\\(["\\])/g, "$1")
+          : bare === "True" ? true
+          : bare === "False" ? false
+          : Number(bare);
+        (sections[section] ||= {})[toCamel(key)] = value;
+      }
+      return sections;
+    }
+
     function parseHeader(line) {
       const m = line.match(/^\s*\[(.*)\]\s*$/);
       if (!m) return null;
       const attrs = {};
-      const re = /([A-Za-z0-9_-]+)\s*=\s*"((?:\\.|[^"])*)"/g;
+      const re = /settings=\[((?:\{[a-z0-9.-]+=(?:"(?:\\.|[^"\\])*"|[^}"]*)\},?)*)\]|([A-Za-z0-9_-]+)\s*=\s*"((?:\\.|[^"])*)"/g;
       let match;
       while ((match = re.exec(m[1])) !== null) {
-        attrs[match[1]] = match[2].replace(/\\(["\\])/g, "$1");
+        if (match[1] !== undefined) attrs.settings = parseSettings(match[1]);
+        else attrs[match[2]] = match[3].replace(/\\(["\\])/g, "$1");
       }
       return attrs;
     }
@@ -2143,25 +2220,47 @@ mjx-math > mjx-mtd {
     function makeCharoiteFile() {
       const fontSize = parseInt(page.style.fontSize || "16", 10) || 16;
       const name = documentName.value.trim() || "untitled";
-      const fullOptions = {
-        autoUnicodeEnabled,
-        symbolBarVisible,
-        activeSymbolCategory,
-        encryptEnabled,
-        encryptVerifyPassword,
-        latexCentered: Boolean(latexDisplayToggle && latexDisplayToggle.checked),
-        exportOptions: { ...exportOptions }
-      };
+      const settings = formatSettings({
+        editor: { autoUnicode: autoUnicodeEnabled },
+        symbols: { barVisible: symbolBarVisible, activeCategory: activeSymbolCategory },
+        encryption: { enabled: encryptEnabled, verifyPassword: encryptVerifyPassword },
+        latex: { centered: Boolean(latexDisplayToggle && latexDisplayToggle.checked) },
+        export: exportOptions
+      });
       const presetsB64 = btoa(unescape(encodeURIComponent(JSON.stringify(customPresets))));
-      const optionsB64 = btoa(unescape(encodeURIComponent(JSON.stringify(fullOptions))));
-      const histB64 = btoa(unescape(encodeURIComponent(JSON.stringify({ stack: historyStack.slice(-20), index: Math.min(historyIndex, 19) }))));
-      let header = `[file="charoite", version="3", name="${escapeAttr(name)}", font-size="${fontSize}", verify-pw="${encryptVerifyPassword ? "1" : "0"}", options="${optionsB64}", presets="${presetsB64}", history="${histB64}"`;
+      const histB64 = btoa(unescape(encodeURIComponent(JSON.stringify({ stack: savableHistory(historyStack), index: Math.min(historyIndex, 19) }))));
+      let header = `[file="charoite", version="4", name="${escapeAttr(name)}", font-size="${fontSize}", verify-pw="${encryptVerifyPassword ? "1" : "0"}", presets="${presetsB64}", history="${histB64}", ${settings}`;
       if (customFontData) {
         const fm = customFontData.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/);
         if (fm) header += `, font-mime="${escapeAttr(fm[1])}", font-base64="${fm[2]}"`;
       }
       header += "]";
-      return header + "\n\n" + page.innerHTML;
+      return header + "\n\n" + spoilersToPipes();
+    }
+
+    // In the .charoite body, spoilers look like ||text|| (like discord)
+    function spoilersToPipes() {
+      const copy = page.cloneNode(true);
+      copy.querySelectorAll(".ch-spoiler").forEach(sp => {
+        const kids = [...sp.childNodes];
+        sp.replaceWith(document.createTextNode("||"), ...kids, document.createTextNode("||"));
+      });
+      return copy.innerHTML;
+    }
+    function pipesToSpoilers(html) {
+      let open = false;
+      return html.split(/(<[^>]*>)/).map(part => {
+        if (part.startsWith("<") && part.endsWith(">")) return part;
+        const bits = part.split("||");
+        if (bits.length === 1) return part;
+        let out = bits[0];
+        for (let i = 1; i < bits.length; i++) {
+          out += open ? "</span>" : '<span class="ch-spoiler">';
+          open = !open;
+          out += bits[i];
+        }
+        return out;
+      }).join("");
     }
 
     function loadCharoite(text, fallbackName) {
@@ -2181,25 +2280,35 @@ mjx-math > mjx-mtd {
         fontSizeInput.value = sz;
       }
       if (attrs["verify-pw"] !== undefined) encryptVerifyPassword = attrs["verify-pw"] === "1";
-      if (attrs.options) {
-        try {
-          const opts = JSON.parse(decodeURIComponent(escape(atob(attrs.options))));
-          if (opts && typeof opts === "object") {
-            if (typeof opts.autoUnicodeEnabled === "boolean") autoUnicodeEnabled = opts.autoUnicodeEnabled;
-            if (typeof opts.symbolBarVisible === "boolean") symbolBarVisible = opts.symbolBarVisible;
-            if (opts.activeSymbolCategory) activeSymbolCategory = opts.activeSymbolCategory;
-            if (typeof opts.encryptEnabled === "boolean") encryptEnabled = opts.encryptEnabled;
-            if (typeof opts.encryptVerifyPassword === "boolean") encryptVerifyPassword = opts.encryptVerifyPassword;
-            if (latexDisplayToggle && typeof opts.latexCentered === "boolean") {
-              latexDisplayToggle.checked = opts.latexCentered;
-            }
-            if (opts.exportOptions && typeof opts.exportOptions === "object") {
-              exportOptions = { ...exportOptions, ...opts.exportOptions };
-            }
-            applyUiOptionStates();
-            saveUiSettings();
-          }
-        } catch {}
+      let opts = null;
+      if (attrs.settings) {
+        const { editor = {}, symbols = {}, encryption = {}, latex = {}, export: exp } = attrs.settings;
+        opts = {
+          autoUnicodeEnabled: editor.autoUnicode,
+          symbolBarVisible: symbols.barVisible,
+          activeSymbolCategory: symbols.activeCategory,
+          encryptEnabled: encryption.enabled,
+          encryptVerifyPassword: encryption.verifyPassword,
+          latexCentered: latex.centered,
+          exportOptions: exp
+        };
+      } else if (attrs.options) {
+        try { opts = JSON.parse(decodeURIComponent(escape(atob(attrs.options)))); } catch {}
+      }
+      if (opts && typeof opts === "object") {
+        if (typeof opts.autoUnicodeEnabled === "boolean") autoUnicodeEnabled = opts.autoUnicodeEnabled;
+        if (typeof opts.symbolBarVisible === "boolean") symbolBarVisible = opts.symbolBarVisible;
+        if (opts.activeSymbolCategory) activeSymbolCategory = opts.activeSymbolCategory;
+        if (typeof opts.encryptEnabled === "boolean") encryptEnabled = opts.encryptEnabled;
+        if (typeof opts.encryptVerifyPassword === "boolean") encryptVerifyPassword = opts.encryptVerifyPassword;
+        if (latexDisplayToggle && typeof opts.latexCentered === "boolean") {
+          latexDisplayToggle.checked = opts.latexCentered;
+        }
+        if (opts.exportOptions && typeof opts.exportOptions === "object") {
+          exportOptions = { ...exportOptions, ...opts.exportOptions };
+        }
+        applyUiOptionStates();
+        saveUiSettings();
       }
       if (attrs.presets) {
         try {
@@ -2207,12 +2316,13 @@ mjx-math > mjx-mtd {
           if (Array.isArray(parsed)) customPresets = parsed;
         } catch {}
       }
+      clearCustomFont();
       if (attrs["font-mime"] && attrs["font-base64"]) {
         installCustomFont("luni-custom-font", `data:${attrs["font-mime"]};base64,${attrs["font-base64"]}`);
       }
       let start = nl + 1;
       if (text.startsWith("\n", start)) start++;
-      page.innerHTML = text.slice(start);
+      page.innerHTML = pipesToSpoilers(text.slice(start));
       if (attrs.history) {
         try {
           const h = JSON.parse(decodeURIComponent(escape(atob(attrs.history))));
@@ -2309,11 +2419,7 @@ mjx-math > mjx-mtd {
       if (latexDisplayToggle) latexDisplayToggle.checked = false;
       if (latexPreview) latexPreview.innerHTML = "";
 
-      customFontData = null;
-      customFontName = null;
-      const oldStyle = document.getElementById("custom-font-style");
-      if (oldStyle) oldStyle.remove();
-      page.style.fontFamily = "";
+      clearCustomFont();
 
       historyStack = [""];
       historyIndex = 0;
@@ -2569,6 +2675,8 @@ mjx-math > mjx-mtd {
     function updateFormattingUI() {
       if (boldButton) boldButton.classList.toggle("active-item", document.queryCommandState("bold"));
       if (italicButton) italicButton.classList.toggle("active-item", document.queryCommandState("italic"));
+      const spoilerBtn = document.getElementById("spoilerButton");
+      if (spoilerBtn) spoilerBtn.classList.toggle("active-item", Boolean(getSelection().anchorNode && (getSelection().anchorNode.nodeType === 1 ? getSelection().anchorNode : getSelection().anchorNode.parentElement)?.closest(".ch-spoiler")));
       if (underlineButton) underlineButton.classList.toggle("active-item", document.queryCommandState("underline"));
       if (strikeButton) strikeButton.classList.toggle("active-item", document.queryCommandState("strikeThrough"));
       if (codeButton) codeButton.classList.toggle("active-item", Boolean(isInsideInlineCode()));
@@ -2631,6 +2739,104 @@ mjx-math > mjx-mtd {
       execFmt("insertHTML", `<code>${safe}</code>`);
     }
 
+    // Spoiler: wrap the selection (or unwrap the spoiler you're in). Works with bold, italic, headings, etc.
+    function toggleSpoiler() {
+      page.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      const spoilerOf = n => (n.nodeType === 1 ? n : n.parentElement)?.closest(".ch-spoiler");
+      const existing = spoilerOf(range.startContainer);
+      if (existing && page.contains(existing) && (range.collapsed || spoilerOf(range.endContainer) === existing)) {
+        existing.replaceWith(...existing.childNodes);
+        updateFormattingUI();
+        pushHistory(true);
+        saveState();
+        return;
+      }
+      const span = document.createElement("span");
+      span.className = "ch-spoiler";
+      if (range.collapsed) {
+        const zw = document.createTextNode("\u200B");
+        span.appendChild(zw);
+        range.insertNode(span);
+        const caret = document.createRange();
+        caret.setStart(zw, 1);
+        caret.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(caret);
+      } else {
+        span.appendChild(range.extractContents());
+        range.insertNode(span);
+        const after = document.createRange();
+        after.selectNodeContents(span);
+        sel.removeAllRanges();
+        sel.addRange(after);
+      }
+      updateFormattingUI();
+      pushHistory(true);
+      saveState();
+    }
+    const spoilerButton = document.getElementById("spoilerButton");
+    if (spoilerButton) {
+      spoilerButton.addEventListener("mousedown", e => e.preventDefault());
+      spoilerButton.addEventListener("click", () => { toggleSpoiler(); closeMenus(); });
+    }
+    // Copy and paste buttons. Android uses the app's own clipboard bridge,
+    // browsers use the normal clipboard API.
+    const copyBtn = document.getElementById("copyButton");
+    const pasteBtn = document.getElementById("pasteButton");
+    [copyBtn, pasteBtn].forEach(b => b && b.addEventListener("mousedown", e => e.preventDefault()));
+    function copySelection() {
+      // Nothing selected: copy the whole page
+      const selected = window.getSelection().toString();
+      const text = selected || page.innerText.replace(/\n+$/, "");
+      if (!text.trim()) { showErrorPopup("copy", "the page is empty right now, so there's nothing to copy"); return; }
+      const bridge = window.AndroidDownloadBridge;
+      if (bridge && bridge.setClipboardText) { bridge.setClipboardText(text); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => document.execCommand("copy"));
+      } else {
+        document.execCommand("copy");
+      }
+    }
+    async function pasteFromClipboard() {
+      page.focus();
+      restoreEditorSelection();
+      const bridge = window.AndroidDownloadBridge;
+      let text = null;
+      if (bridge && bridge.getClipboardText) {
+        text = bridge.getClipboardText();
+      } else if (navigator.clipboard && navigator.clipboard.readText) {
+        try { text = await navigator.clipboard.readText(); } catch {}
+      }
+      if (text === null) {
+        showErrorPopup("paste", "your browser or client blocked the paste button, press ctrl+v, long tap and paste, or right click and paste instead");
+        return;
+      }
+      if (!text) return;
+      document.execCommand("insertText", false, text);
+      updateFormattingUI();
+      pushHistory(true);
+      saveState();
+    }
+    if (copyBtn) copyBtn.addEventListener("click", () => { copySelection(); closeMenus(); });
+    if (pasteBtn) pasteBtn.addEventListener("click", () => { pasteFromClipboard(); closeMenus(); });
+
+    // Android app: a soft click sound on every button tap (handled natively)
+    document.addEventListener("click", e => {
+      const btn = e.target.closest && e.target.closest("button");
+      if (!btn || btn.disabled) return;
+      const bridge = window.AndroidDownloadBridge;
+      if (bridge && bridge.playClick) bridge.playClick();
+    }, true);
+
+    // Click a spoiler to peek (only when nothing is selected, so editing still works)
+    page.addEventListener("click", e => {
+      const sp = e.target.closest && e.target.closest(".ch-spoiler");
+      if (sp && window.getSelection().isCollapsed) sp.classList.toggle("revealed");
+    });
+
     if (boldButton) boldButton.addEventListener("click", () => { execFmt("bold"); closeMenus(); });
     if (italicButton) italicButton.addEventListener("click", () => { execFmt("italic"); closeMenus(); });
     if (underlineButton) underlineButton.addEventListener("click", () => { execFmt("underline"); closeMenus(); });
@@ -2670,6 +2876,19 @@ mjx-math > mjx-mtd {
     }
 
     // Custom font
+    function updateFontButton() {
+      const button = document.getElementById("fontButton");
+      if (button) button.textContent = customFontData ? "clear font" : "load font";
+    }
+
+    function clearCustomFont() {
+      customFontName = null;
+      customFontData = null;
+      document.getElementById("custom-font-style")?.remove();
+      page.style.fontFamily = "";
+      updateFontButton();
+    }
+
     function installCustomFont(name, dataUrl) {
       customFontName = name;
       customFontData = dataUrl;
@@ -2681,6 +2900,38 @@ mjx-math > mjx-mtd {
       }
       style.textContent = `@font-face { font-family: "luni-custom-font"; src: url("${dataUrl}"); }`;
       page.style.fontFamily = '"luni-custom-font", sans-serif';
+      updateFontButton();
+    }
+
+    // Import a .txt file at the end of the document
+    const importButton = document.getElementById("importButton");
+    if (importButton && importInput) {
+      importButton.addEventListener("click", () => {
+        closeMenus();
+        importInput.click();
+      });
+      importInput.addEventListener("change", () => {
+        const file = importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = reader.result.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+          const isEmpty = !page.textContent.trim() && !page.querySelector("img, .latex-inline, .latex-block");
+          if (isEmpty) page.innerHTML = "";
+          lines.forEach(text => {
+            const line = document.createElement("div");
+            if (text) line.textContent = text;
+            else line.appendChild(document.createElement("br"));
+            page.appendChild(line);
+          });
+          updateTextDirection();
+          pushHistory(true);
+          saveState();
+        };
+        reader.onerror = () => showErrorPopup("import failed", "Could not read that file.");
+        reader.readAsText(file);
+        importInput.value = "";
+      });
     }
 
     const fontButton = document.getElementById("fontButton");
@@ -2689,7 +2940,12 @@ mjx-math > mjx-mtd {
       if (window.AndroidDownloadBridge) fontInput.removeAttribute("accept");
       fontButton.addEventListener("click", () => {
         closeMenus();
-        fontInput.click();
+        if (customFontData) {
+          clearCustomFont();
+          saveState();
+        } else {
+          fontInput.click();
+        }
       });
       fontInput.addEventListener("change", () => {
         const file = fontInput.files[0];
@@ -2755,23 +3011,21 @@ mjx-math > mjx-mtd {
           editingLatexEl = null;
         } else {
           const el = createLatexElement(tex, isBlock);
-          const trailingLine = document.createElement("div");
-          trailingLine.innerHTML = "<br>";
+          const space = document.createTextNode(" ");
 
           if (restoreEditorSelection()) {
             const range = window.getSelection().getRangeAt(0);
             range.deleteContents();
-            range.insertNode(trailingLine);
+            range.insertNode(space);
             range.insertNode(el);
           } else {
-            page.appendChild(el);
-            page.appendChild(trailingLine);
+            page.append(el, space);
           }
 
           if (latexModal) latexModal.classList.remove("show");
           page.focus();
           const newRange = document.createRange();
-          newRange.setStart(trailingLine, 0);
+          newRange.setStart(space, 1);
           newRange.collapse(true);
           const sel = window.getSelection();
           sel.removeAllRanges();
@@ -2796,6 +3050,7 @@ mjx-math > mjx-mtd {
         latexModal.classList.add("show");
         return;
       }
+      if (e.target.tagName === "AUDIO") return;
       if (e.target.tagName === "IMG") {
         saveEditorSelection();
         editingImageEl = e.target;
@@ -2832,29 +3087,24 @@ mjx-math > mjx-mtd {
           img.style.width = "320px";
           fig.appendChild(img);
 
-          const trailingLine = document.createElement("div");
-          trailingLine.innerHTML = "<br>";
+          const space = document.createTextNode(" ");
 
           if (restoreEditorSelection()) {
-            const sel = window.getSelection();
-            const range = sel.getRangeAt(0);
+            const range = window.getSelection().getRangeAt(0);
             range.deleteContents();
-            range.insertNode(trailingLine);
+            range.insertNode(space);
             range.insertNode(fig);
           } else {
-            page.appendChild(fig);
-            page.appendChild(trailingLine);
+            page.append(fig, space);
           }
 
           page.focus();
           const newRange = document.createRange();
-          newRange.setStart(trailingLine, 0);
+          newRange.setStart(space, 1);
           newRange.collapse(true);
           const sel = window.getSelection();
-          if (sel) {
-            sel.removeAllRanges();
-            sel.addRange(newRange);
-          }
+          sel.removeAllRanges();
+          sel.addRange(newRange);
           savedEditorRange = newRange.cloneRange();
 
           pushHistory(true);
@@ -2862,6 +3112,66 @@ mjx-math > mjx-mtd {
         };
         r.readAsDataURL(file);
         imageInput.value = "";
+      });
+    }
+
+    // Audio insert: a small inline player, followed by one space
+    const insertAudioBtn = document.getElementById("insertAudioButton");
+    const audioInput = document.getElementById("audioInput");
+    if (insertAudioBtn && audioInput) {
+      insertAudioBtn.addEventListener("mousedown", e => e.preventDefault());
+      insertAudioBtn.addEventListener("click", () => {
+        saveEditorSelection();
+        audioInput.click();
+        closeMenus();
+      });
+      audioInput.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        // Big sounds get copied into every save, so keep clips small
+        const AUDIO_LIMIT = 4 * 1024 * 1024;
+        if (file.size > AUDIO_LIMIT) {
+          audioInput.value = "";
+          showErrorPopup("too big for charoite", "that sound is over 4 MB");
+          return;
+        }
+        const r = new FileReader();
+        r.onload = ev => {
+          const fig = document.createElement("figure");
+          fig.className = "ch-audio";
+          fig.dataset.align = "left";
+          fig.dataset.name = file.name;
+          fig.contentEditable = "false";
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.preload = "none";
+          audio.src = ev.target.result;
+          fig.appendChild(audio);
+
+          const space = document.createTextNode(" ");
+          if (restoreEditorSelection()) {
+            const range = window.getSelection().getRangeAt(0);
+            range.deleteContents();
+            range.insertNode(space);
+            range.insertNode(fig);
+          } else {
+            page.append(fig, space);
+          }
+
+          page.focus();
+          const newRange = document.createRange();
+          newRange.setStart(space, 1);
+          newRange.collapse(true);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(newRange);
+          savedEditorRange = newRange.cloneRange();
+
+          pushHistory(true);
+          saveState();
+        };
+        r.readAsDataURL(file);
+        audioInput.value = "";
       });
     }
 
@@ -3001,6 +3311,7 @@ mjx-math > mjx-mtd {
           color: ${fg};
         }
         .page div, .page li, .page h1, .page h2, .page blockquote { text-align: start; }
+        .ch-spoiler { background: #3c2c4b; color: transparent; border-radius: 3px; padding: 0 2px; }
         h1 { font-size: 1.75em; margin: 0.5em 0 0.25em; color: ${accent}; line-height: 1.25; }
         h2 { font-size: 1.35em; margin: 0.5em 0 0.25em; color: ${accent}; line-height: 1.3; }
         h1, h2, blockquote, figure, .latex-block, img { break-inside: avoid; page-break-inside: avoid; }
@@ -3011,9 +3322,13 @@ mjx-math > mjx-mtd {
         .latex-inline, .latex-block { display: inline-flex; align-items: center; background: rgba(157, 122, 199, 0.11); border: 1px solid rgba(157, 122, 199, 0.3); color: ${fg}; border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
         .latex-block { display: flex; justify-content: center; padding: 10px 14px; margin: 8px 0; }
         .latex-inline svg, .latex-block svg { max-width: 100%; height: auto; color: currentColor; fill: currentColor; }
-        figure.ch-fig { display: block; margin: 10px 0; max-width: 100%; }
+        figure.ch-fig { display: inline-block; vertical-align: bottom; margin: 4px 0; max-width: 100%; }
+        figure.ch-audio { display: block; margin: 6px 0; }
+        figure.ch-audio audio { display: none; }
+        figure.ch-audio::after { content: "\\266A  " attr(data-name); font-size: 0.9em; opacity: 0.8; }
         figure.ch-fig[data-align="center"] { text-align: center; }
         figure.ch-fig[data-align="right"] { text-align: right; }
+        figure.ch-fig[data-align="center"], figure.ch-fig[data-align="right"] { display: block; }
         figure.ch-fig figcaption { font-size: 0.85em; opacity: 0.78; margin-top: 4px; }
         img { max-width: 100%; height: auto; border-radius: 4px; }
       `;
@@ -3371,7 +3686,7 @@ mjx-math > mjx-mtd {
     let isComposingText = false;
 
     function wrapLooseLines() {
-      const isBlock = n => n.nodeType === 1 && /^(DIV|P|UL|OL|H[1-6]|BLOCKQUOTE|FIGURE|PRE|TABLE|HR)$/.test(n.tagName);
+      const isBlock = n => n.nodeType === 1 && /^(DIV|P|UL|OL|H[1-6]|BLOCKQUOTE|PRE|TABLE|HR)$/.test(n.tagName);
       const runs = [];
       let run = [];
       const endRun = () => {
@@ -3454,7 +3769,7 @@ mjx-math > mjx-mtd {
         customFontName, customFontData,
         customPresets,
         encryptEnabled, encryptVerifyPassword, encryptPassword,
-        historyStack: historyStack.slice(-MAX_HISTORY),
+        historyStack: savableHistory(historyStack),
         historyIndex
       });
     }
